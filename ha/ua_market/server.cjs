@@ -330,7 +330,7 @@ var require_browser = __commonJS({
   "node_modules/debug/src/browser.js"(exports2, module2) {
     exports2.formatArgs = formatArgs;
     exports2.save = save;
-    exports2.load = load;
+    exports2.load = load2;
     exports2.useColors = useColors;
     exports2.storage = localstorage();
     exports2.destroy = /* @__PURE__ */ (() => {
@@ -466,7 +466,7 @@ var require_browser = __commonJS({
       } catch (error2) {
       }
     }
-    function load() {
+    function load2() {
       let r;
       try {
         r = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
@@ -504,7 +504,7 @@ var require_node = __commonJS({
     exports2.log = log;
     exports2.formatArgs = formatArgs;
     exports2.save = save;
-    exports2.load = load;
+    exports2.load = load2;
     exports2.useColors = useColors;
     exports2.destroy = util2.deprecate(
       () => {
@@ -646,7 +646,7 @@ var require_node = __commonJS({
         delete process.env.DEBUG;
       }
     }
-    function load() {
+    function load2() {
       return process.env.DEBUG;
     }
     function init(debug) {
@@ -821,12 +821,12 @@ var require_depd = __commonJS({
     }
     function callSiteLocation(callSite) {
       var file = callSite.getFileName() || "<anonymous>";
-      var line3 = callSite.getLineNumber();
+      var line4 = callSite.getLineNumber();
       var colm = callSite.getColumnNumber();
       if (callSite.isEval()) {
         file = callSite.getEvalOrigin() + ", " + file;
       }
-      var site = [file, line3, colm];
+      var site = [file, line4, colm];
       site.callSite = callSite;
       site.name = callSite.getFunctionName();
       return site;
@@ -28155,13 +28155,13 @@ var require_scope = __commonJS({
       }
     };
     exports2.ValueScopeName = ValueScopeName;
-    var line3 = (0, code_1._)`\n`;
+    var line4 = (0, code_1._)`\n`;
     var ValueScope = class extends Scope3 {
       constructor(opts) {
         super(opts);
         this._values = {};
         this._scope = opts.scope;
-        this.opts = { ...opts, _n: opts.lines ? line3 : code_1.nil };
+        this.opts = { ...opts, _n: opts.lines ? line4 : code_1.nil };
       }
       get() {
         return this._scope;
@@ -34930,8 +34930,8 @@ var require_formats2 = __commonJS({
         return false;
       const year = +matches[1];
       const month = +matches[2];
-      const day = +matches[3];
-      return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
+      const day2 = +matches[3];
+      return month >= 1 && month <= 12 && day2 >= 1 && day2 <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
     }
     function compareDate(d1, d2) {
       if (!(d1 && d2))
@@ -37656,8 +37656,8 @@ var Doc = class {
     const lines = content.split("\n").filter((x) => x);
     const minIndent = Math.min(...lines.map((x) => x.length - x.trimStart().length));
     const dedented = lines.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
-    for (const line3 of dedented) {
-      this.content.push(line3);
+    for (const line4 of dedented) {
+      this.content.push(line4);
     }
   }
   compile() {
@@ -39588,13 +39588,13 @@ function _array(Class2, element, params) {
   });
 }
 function _custom(Class2, fn, _params) {
-  const norm = normalizeParams(_params);
-  norm.abort ?? (norm.abort = true);
+  const norm2 = normalizeParams(_params);
+  norm2.abort ?? (norm2.abort = true);
   const schema = new Class2({
     type: "custom",
     check: "custom",
     fn,
-    ...norm
+    ...norm2
   });
   return schema;
 }
@@ -53753,7 +53753,7 @@ __export(rozetka_exports, {
 });
 
 // src/http.js
-var UA = "Mozilla/5.0 (compatible; ua-market-mcp/0.7; personal use)";
+var UA = "Mozilla/5.0 (compatible; ua-market-mcp/0.8; personal use)";
 var CACHE_MS = 5 * 6e4;
 var GAP_MS = 250;
 var CACHE_MAX = 4e7;
@@ -53763,22 +53763,26 @@ var nextSlot = /* @__PURE__ */ new Map();
 var SourceError = class extends Error {
 };
 var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function waitTurn(host) {
+async function waitTurn(host, gap = GAP_MS) {
   const now2 = Date.now();
   const at2 = Math.max(now2, nextSlot.get(host) ?? 0);
-  nextSlot.set(host, at2 + GAP_MS);
+  nextSlot.set(host, at2 + gap);
   if (at2 > now2) await sleep(at2 - now2);
 }
 var forget = (url2) => cache.delete(String(url2));
-async function getText(url2, headers = {}) {
-  const key = String(url2);
+async function getText(url2, headers = {}, { body: post, gap, ttl = CACHE_MS, before } = {}) {
+  const href = String(url2);
+  const key = post ? `${href}
+${post}` : href;
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.t < CACHE_MS) return hit.body;
-  const host = new URL(key).host;
-  await waitTurn(host);
+  if (hit && Date.now() - hit.t < ttl) return hit.body;
+  const host = new URL(href).host;
+  before?.();
+  await waitTurn(host, gap);
   let res, body;
   try {
-    res = await fetch(key, {
+    res = await fetch(href, {
+      ...post && { method: "POST", body: post },
       headers: { "User-Agent": UA, "Accept-Language": "uk,ru;q=0.8,en;q=0.6", ...headers },
       signal: AbortSignal.timeout(15e3)
     });
@@ -54057,8 +54061,8 @@ function codePointToString(code) {
   return String.fromCharCode((code >> 10) + 55296, (code & 1023) + 56320);
 }
 var loneSurrogate = /(?:[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/;
-var Position = function Position2(line3, col) {
-  this.line = line3;
+var Position = function Position2(line4, col) {
+  this.line = line4;
   this.column = col;
 };
 Position.prototype.offset = function offset(n) {
@@ -54072,12 +54076,12 @@ var SourceLocation = function SourceLocation2(p, start, end) {
   }
 };
 function getLineInfo(input, offset2) {
-  for (var line3 = 1, cur = 0; ; ) {
+  for (var line4 = 1, cur = 0; ; ) {
     var nextBreak = nextLineBreak(input, cur, offset2);
     if (nextBreak < 0) {
-      return new Position(line3, offset2 - cur);
+      return new Position(line4, offset2 - cur);
     }
-    ++line3;
+    ++line4;
     cur = nextBreak;
   }
 }
@@ -55402,14 +55406,14 @@ pp$8.enterClassBody = function() {
 pp$8.exitClassBody = function() {
   var ref2 = this.privateNameStack.pop();
   var declared = ref2.declared;
-  var used = ref2.used;
+  var used2 = ref2.used;
   if (!this.options.checkPrivateFields) {
     return;
   }
   var len = this.privateNameStack.length;
   var parent = len === 0 ? null : this.privateNameStack[len - 1];
-  for (var i2 = 0; i2 < used.length; ++i2) {
-    var id = used[i2];
+  for (var i2 = 0; i2 < used2.length; ++i2) {
+    var id = used2[i2];
     if (!hasOwn(declared, id.name)) {
       if (parent) {
         parent.used.push(id);
@@ -64257,12 +64261,12 @@ var HTMLElement2 = class HTMLElement3 extends Node3 {
     if (this.parentNode) {
       const children = this.parentNode.childNodes;
       let i2 = 0;
-      let find2 = false;
+      let find3 = false;
       while (i2 < children.length) {
         const child = children[i2++];
-        if (find2) {
+        if (find3) {
           if (child instanceof HTMLElement3) return child || null;
-        } else if (this === child) find2 = true;
+        } else if (this === child) find3 = true;
       }
       return null;
     }
@@ -64282,12 +64286,12 @@ var HTMLElement2 = class HTMLElement3 extends Node3 {
     if (this.parentNode) {
       const children = this.parentNode.childNodes;
       let i2 = children.length;
-      let find2 = false;
+      let find3 = false;
       while (i2 > 0) {
         const child = children[--i2];
-        if (find2) {
+        if (find3) {
           if (child instanceof HTMLElement3) return child || null;
-        } else if (this === child) find2 = true;
+        } else if (this === child) find3 = true;
       }
       return null;
     }
@@ -65496,6 +65500,182 @@ async function details7() {
   throw new SourceError("AliExpress: \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0442\u043E\u0432\u0430\u0440\u0430 \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u043D\u0435 \u0447\u0438\u0442\u0430\u0435\u0442, \u043E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0443 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435. \u0422\u0430\u043C \u0436\u0435 \u0432\u0438\u0434\u043D\u0430 \u0446\u0435\u043D\u0430 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430 \u0438 \u0441\u0440\u043E\u043A \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0438");
 }
 
+// src/kremchik.js
+var BASE4 = "https://kremchik.ua";
+var HOUR2 = 36e5;
+var DAY_LIMIT = 250;
+var day = "";
+var used = 0;
+var spend = () => {
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  if (today !== day) {
+    day = today;
+    used = 0;
+  }
+  if (++used > DAY_LIMIT) throw new SourceError(`\u041A\u0440\u0435\u043C\u0447\u0438\u043A: \u0438\u0441\u0447\u0435\u0440\u043F\u0430\u043D \u0434\u043D\u0435\u0432\u043D\u043E\u0439 \u043F\u0440\u0435\u0434\u0435\u043B ${DAY_LIMIT} \u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432, \u043F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0437\u0430\u0432\u0442\u0440\u0430`);
+};
+var load = (path, ttl, body) => getText(BASE4 + path, { "Accept-Language": "ru", ...body && { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest", Referer: `${BASE4}/` } }, { body, ttl, gap: 1500, before: spend });
+function perfumeId(input) {
+  const m = String(input).trim().match(/^(?:kremchik:|https:\/\/kremchik\.ua\/item-)?(\d+)\/?(?:[?#].*)?$/);
+  if (!m) throw new SourceError("\u041A\u0440\u0435\u043C\u0447\u0438\u043A: \u043D\u0443\u0436\u043D\u0430 \u0441\u0441\u044B\u043B\u043A\u0430 \u0432\u0438\u0434\u0430 https://kremchik.ua/item-30783/ \u0438\u043B\u0438 ref \u0438\u0437 \u043F\u043E\u0438\u0441\u043A\u0430");
+  return Number(m[1]);
+}
+var clean3 = (s) => String(s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+var N = "(\\d+(?:[.,]\\d+)?)";
+function parseLotText(raw, price2) {
+  const t = clean3(raw);
+  const conc = t.match(/(Esprit de parfum|Extrait(?: de parfum)?|Parfum|EDP|EDT|EDC)/i)?.[1] ?? null;
+  const tier = t.match(new RegExp(`(?:\u043E\u0442|\u0432\u0456\u0434)\\s*${N}\\s*\u043C\u043B\\.?\\s*(\\d[\\d ]*(?:[.,]\\d+)?)\\s*\u20B4`, "i"));
+  const free = t.match(new RegExp(`(?:\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E|\u0432\u0456\u043B\u044C\u043D\u043E)\\s*${N}\\s*\u043C\u043B`, "i"));
+  const left = t.match(new RegExp(`(?:\u041E\u0441\u0442\u0430\u0442\\S*|\u0417\u0430\u043B\u0438\u0448\\S*)\\s+[\u0432\u0443]\u043E?\\s+\u0444\u043B\u0430\u043A\u043E\u043D\\S*\\s*${N}\\s*(?:\u0438\u0437|\u0437)\\s*${N}\\s*\u043C\u043B`, "i"));
+  const base = { concentration: conc, price: price2, promo: /Акци[яі] на (?:витрине|вітрині)/i.test(t) };
+  if (left) return { ...base, type: "leftover", ml: num(left[1]), bottleMl: num(left[2]) };
+  const group = /Сбор на|Збираю компан/i.test(t);
+  if (group || /(?:Распив\s*\/\s*делюсь|Розпив\s*\/\s*ділюс)/i.test(t)) {
+    return {
+      ...base,
+      type: group ? "group" : "decant",
+      perMl: price2,
+      tierFrom: tier ? num(tier[1]) : null,
+      tierPerMl: tier ? num(tier[2]) : null,
+      freeMl: free ? num(free[1]) : null
+    };
+  }
+  const head = t.split("\u20B4")[0];
+  const fixed = head.match(new RegExp(`^\\P{L}*([\\p{L} ]+?)\\s*${N}\\s*\u043C\u043B`, "iu"));
+  if (!fixed || free || tier) return { ...base, type: "unknown", label: clean3(head).slice(0, 80), ml: null };
+  return { ...base, type: "fixed", label: `${clean3(fixed[1])} ${fixed[2]} \u043C\u043B`, ml: num(fixed[2]) };
+}
+function parseItem(html, id) {
+  const root = parse6(html);
+  const name = clean3(root.querySelector("h1")?.text) || clean3(root.querySelector('meta[property="og:title"]')?.getAttribute("content"));
+  const offers = [];
+  for (const tr of root.querySelectorAll("#product_post tr[itemprop=offers]")) {
+    const price2 = num(tr.querySelector("[itemprop=price]")?.getAttribute("content"));
+    const label2 = clean3(tr.querySelector("[itemprop=name]")?.text);
+    const ml = label2.match(new RegExp(`${N}\\s*\u043C\u043B`, "i"));
+    const inStock2 = /InStock/.test(tr.querySelector("[itemprop=availability]")?.getAttribute("href") ?? "");
+    if (price2 && inStock2) offers.push({ seller: "\u041A\u0440\u0435\u043C\u0447\u0438\u043A (\u043C\u0430\u0433\u0430\u0437\u0438\u043D)", shop: true, type: "fixed", label: label2, ml: ml ? num(ml[1]) : null, price: price2, url: `${BASE4}/item-${id}/` });
+  }
+  for (const div of root.querySelectorAll("#custshopList div[itemprop=offers]")) {
+    const price2 = num(div.querySelector("meta[itemprop=price]")?.getAttribute("content"));
+    const inStock2 = /InStock/.test(div.querySelector("[itemprop=availability]")?.getAttribute("href") ?? "");
+    if (!price2 || !inStock2) continue;
+    const a = div.querySelector("a");
+    const sellerId = div.getAttribute("data-cususerid");
+    const seller = clean3(a?.querySelector("b")?.text) || `\u0432\u0438\u0442\u0440\u0438\u043D\u0430 ${sellerId}`;
+    offers.push({ seller, sellerId, shop: false, ...parseLotText(div.text, price2), url: `${BASE4}/customshop-${sellerId}/#${div.getAttribute("id")}` });
+  }
+  const list2 = clean3(root.querySelector("#custshopList")?.text);
+  const announced = num(list2.match(new RegExp("^\\P{L}*(?:\u041F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0441 \u0447\u0430\u0441\u0442\u043D\u044B\u0445|\u041F\u0440\u043E\u043F\u043E\u0437\u0438\u0446\u0456\u0457 \u0437 \u043F\u0440\u0438\u0432\u0430\u0442\u043D\u0438\u0445)\\s+\\p{L}+\\D{0,5}(\\d+)", "iu"))?.[1]);
+  return { id, name, url: `${BASE4}/item-${id}/`, offers, announced };
+}
+function parseSeller(html) {
+  const t = clean3(parse6(html).text);
+  const rep = t.match(/Репутац[иі]я за (?:сделки|угоди):\s*(\d+)%\s*\(\s*(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/i);
+  return {
+    percent: rep ? num(rep[1]) : null,
+    good: rep ? num(rep[2]) : null,
+    neutral: rep ? num(rep[3]) : null,
+    bad: rep ? num(rep[4]) : null,
+    deals: num(t.match(/(?:Количество завершенных сделок|Кількість завершених угод)\s*(\d+)/i)?.[1]),
+    since: t.match(/Дата (?:регистрации|реєстрації):\s*([\d.]+)/i)?.[1] ?? null
+  };
+}
+function costFor(o, ml) {
+  if (o.type === "decant" || o.type === "group") {
+    if (o.freeMl != null && o.freeMl < ml) return null;
+    const perMl = o.tierFrom != null && ml >= o.tierFrom ? Math.min(o.tierPerMl, o.perMl) : o.perMl;
+    return { total: Math.round(perMl * ml * 100) / 100, perMl, ml };
+  }
+  if (o.type !== "fixed" && o.type !== "leftover") return null;
+  if (!o.ml || o.ml < ml * 0.9 || o.ml > ml * 1.6) return null;
+  return { total: o.price, perMl: Math.round(o.price / o.ml * 100) / 100, ml: o.ml };
+}
+var norm = (s) => clean3(s).normalize("NFD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+function rankNames(query, products) {
+  const q2 = norm(query).split(" ").filter(Boolean);
+  return products.map((p) => {
+    const w = norm(p.name).split(" ");
+    const hit = q2.filter((x) => w.includes(x) || x.length > 3 && w.some((y) => y.startsWith(x))).length;
+    const nums = (a) => a.filter((x) => /\d/.test(x)).join();
+    return { ...p, all: hit === q2.length, extra: w.length - hit, numbersDiffer: nums(w) !== nums(q2) };
+  }).sort((a, b) => b.all - a.all || a.extra - b.extra || b.cs - a.cs);
+}
+var uah3 = (n) => `${Number(n).toLocaleString("ru-RU", { maximumFractionDigits: 2 }).replace(/\u00a0/g, " ")} \u20B4`;
+var TYPE = { decant: "\u0440\u043E\u0437\u043B\u0438\u0432", group: "\u0441\u0431\u043E\u0440 \u043D\u0430 \u0440\u0430\u0441\u043F\u0438\u0432 (\u043E\u0442\u043F\u0440\u0430\u0432\u044F\u0442 \u043F\u043E\u0441\u043B\u0435 \u0441\u0431\u043E\u0440\u0430)", leftover: "\u043E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u043E \u0444\u043B\u0430\u043A\u043E\u043D\u0435", fixed: "\u0433\u043E\u0442\u043E\u0432\u044B\u0439 \u043E\u0431\u044A\u0451\u043C" };
+async function find2(query) {
+  const q2 = query.replace(/['`’]/g, " ").replace(/\s+/g, " ").trim();
+  if (q2.length < 4) throw new SourceError("\u0417\u0430\u043F\u0440\u043E\u0441 \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0439: \u043D\u0443\u0436\u043D\u043E \u0445\u043E\u0442\u044F \u0431\u044B 4 \u0441\u0438\u043C\u0432\u043E\u043B\u0430.");
+  const value = await load("/api/search/product_search.php", 6 * HOUR2, JSON.stringify({ query: q2, tr: 1, prid: 0, triger: 1 }));
+  let d;
+  try {
+    d = JSON.parse(value || "[]");
+  } catch {
+    throw new SourceError("\u041A\u0440\u0435\u043C\u0447\u0438\u043A \u043E\u0442\u0432\u0435\u0442\u0438\u043B \u0432 \u043D\u0435\u0437\u043D\u0430\u043A\u043E\u043C\u043E\u043C \u0444\u043E\u0440\u043C\u0430\u0442\u0435: \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E, \u0441\u0430\u0439\u0442 \u043E\u0431\u043D\u043E\u0432\u0438\u043B\u0441\u044F.");
+  }
+  if (d.prodlik) return [{ id: Number(d.prodlik), name: "", cs: 0, pr: 0 }];
+  return rankNames(q2, (d.prod ?? []).map((p) => ({ id: p.pgid, name: p.name, cs: p.cs, pr: p.pr })));
+}
+var line = (p) => `- ${p.name} | \u0443 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432: ${p.cs}${p.pr ? ` | \u0432 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0435 \u043E\u0442 ${uah3(p.pr)}` : ""} | ref=kremchik:${p.id}`;
+async function searchPerfumes({ query, limit = 15 }) {
+  const r = await find2(query);
+  if (!r.length) return `\u041D\u0430 \u041A\u0440\u0435\u043C\u0447\u0438\u043A\u0435 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443 \xAB${query}\xBB. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 \u0431\u0440\u0435\u043D\u0434 \u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0435\u0439.`;
+  return [`\u041D\u0430\u0439\u0434\u0435\u043D\u043E: ${r.length}${r.length > limit ? `, \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E ${limit}` : ""}`, ...r.slice(0, limit).map(line)].join("\n");
+}
+async function perfumePrices({ query, ref: ref2, ml = 5, limit = 8, reputation = true }) {
+  let id = ref2 ? perfumeId(ref2) : null;
+  let alt = [], note = "";
+  if (!id) {
+    if (!query) throw new SourceError("\u041D\u0443\u0436\u0435\u043D query \u0438\u043B\u0438 ref");
+    const r = await find2(query);
+    if (!r.length) return `\u041D\u0430 \u041A\u0440\u0435\u043C\u0447\u0438\u043A\u0435 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443 \xAB${query}\xBB. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 \u0431\u0440\u0435\u043D\u0434 \u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0435\u0439.`;
+    id = r[0].id;
+    alt = r.slice(1, 6);
+    if (!r[0].all) note = "\u26A0\uFE0F \u0422\u043E\u0447\u043D\u043E\u0433\u043E \u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u044F \u043D\u0435\u0442, \u044D\u0442\u043E \u0441\u0430\u043C\u044B\u0439 \u043F\u043E\u0445\u043E\u0436\u0438\u0439 \u0430\u0440\u043E\u043C\u0430\u0442. \u041F\u0440\u043E\u0432\u0435\u0440\u044C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435.";
+    else if (r[0].numbersDiffer) note = "\u26A0\uFE0F \u041D\u043E\u043C\u0435\u0440 \u0432\u0435\u0440\u0441\u0438\u0438 \u0432 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0438 \u043E\u0442\u043B\u0438\u0447\u0430\u0435\u0442\u0441\u044F \u043E\u0442 \u0437\u0430\u043F\u0440\u043E\u0441\u0430. \u041F\u0440\u043E\u0432\u0435\u0440\u044C, \u0442\u043E\u0442 \u043B\u0438 \u044D\u0442\u043E \u0430\u0440\u043E\u043C\u0430\u0442.";
+  }
+  const value = await load(`/item-${id}/`, HOUR2 / 2);
+  const item = parseItem(value, id);
+  if (!item.name) throw new SourceError("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443: \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E, \u0441\u0430\u0439\u0442 \u043E\u0431\u043D\u043E\u0432\u0438\u043B\u0441\u044F.");
+  const priv = item.offers.filter((o) => !o.shop).length;
+  if (item.announced && priv < item.announced) note += `${note ? "\n" : ""}\u26A0\uFE0F \u041D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0437\u0430\u044F\u0432\u043B\u0435\u043D\u043E ${item.announced} \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432, \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u043D\u043E ${priv}.`;
+  const fit = item.offers.map((o) => ({ ...o, cost: costFor(o, ml) })).filter((o) => o.cost).sort((a, b) => a.cost.perMl - b.cost.perMl || a.cost.total - b.cost.total);
+  const top = fit.slice(0, limit);
+  const rep = /* @__PURE__ */ new Map();
+  if (reputation) for (const s of [...new Set(top.filter((o) => !o.shop).map((o) => o.sellerId))].slice(0, 5)) {
+    try {
+      rep.set(s, parseSeller(await load(`/customshop-${s}/`, 24 * HOUR2)));
+    } catch {
+    }
+  }
+  const out = [`# ${item.name}`, `${item.url} | \u0446\u0435\u043D\u044B \u043D\u0435 \u0441\u0442\u0430\u0440\u0448\u0435 \u043F\u043E\u043B\u0443\u0447\u0430\u0441\u0430`];
+  if (note) out.push(note);
+  out.push("", `## \u041B\u0443\u0447\u0448\u0438\u0435 \u0446\u0435\u043D\u044B \u0437\u0430 ${ml} \u043C\u043B`);
+  if (!top.length) out.push(`\u041F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043D\u0430 ${ml} \u043C\u043B \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0442.`);
+  for (const o of top) {
+    const r = rep.get(o.sellerId);
+    const bits = [`${uah3(o.cost.total)} \u0437\u0430 ${o.cost.ml} \u043C\u043B (${uah3(o.cost.perMl)}/\u043C\u043B)`, o.seller, o.shop ? o.label : o.type === "fixed" ? o.label : TYPE[o.type]];
+    if (o.concentration && !bits[2].includes(o.concentration)) bits.push(o.concentration);
+    if (o.freeMl != null) bits.push(`\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E ${o.freeMl} \u043C\u043B`);
+    if (o.tierFrom != null && o.tierPerMl < o.perMl && ml < o.tierFrom) bits.push(`\u043E\u0442 ${o.tierFrom} \u043C\u043B \u043F\u043E ${uah3(o.tierPerMl)}`);
+    if (o.promo) bits.push("\u043D\u0430 \u0432\u0438\u0442\u0440\u0438\u043D\u0435 \u0430\u043A\u0446\u0438\u044F");
+    if (r?.percent != null) bits.push(`\u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044F ${r.percent}% (+${r.good}/\u2212${r.bad})${r.deals != null ? `, \u0441\u0434\u0435\u043B\u043E\u043A ${r.deals}` : ""}`);
+    out.push(`- ${bits.join(" | ")} | ${o.url}`);
+  }
+  const rest = item.offers.filter((o) => !costFor(o, ml) && (o.type === "fixed" || o.type === "leftover"));
+  if (rest.length) {
+    out.push("", "## \u0424\u043B\u0430\u043A\u043E\u043D\u044B, \u043E\u0441\u0442\u0430\u0442\u043A\u0438 \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u043E\u0431\u044A\u0451\u043C\u044B");
+    for (const o of rest.sort((a, b) => a.price / (a.ml || 1e9) - b.price / (b.ml || 1e9)).slice(0, 10))
+      out.push(`- ${uah3(o.price)} | ${o.type === "leftover" ? `\u043E\u0441\u0442\u0430\u0442\u043E\u043A ${o.ml} \u0438\u0437 ${o.bottleMl} \u043C\u043B` : o.label}${o.ml ? ` (${uah3(Math.round(o.price / o.ml))}/\u043C\u043B)` : ""} | ${o.seller} | ${o.url}`);
+  }
+  const odd = item.offers.filter((o) => o.type === "unknown");
+  if (odd.length) out.push("", `## \u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0440\u0430\u0437\u043E\u0431\u0440\u0430\u0442\u044C (${odd.length}), \u0441\u043C\u043E\u0442\u0440\u0438 \u0441\u0430\u043C`, ...odd.slice(0, 5).map((o) => `- ${o.label} | ${uah3(o.price)} | ${o.seller} | ${o.url}`));
+  if (alt.length) out.push("", "## \u041F\u043E\u0445\u043E\u0436\u0438\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F", ...alt.map(line));
+  out.push("", "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0438 \u0442\u0430\u0440\u0430 \u0432 \u0446\u0435\u043D\u0443 \u043D\u0435 \u0432\u0445\u043E\u0434\u044F\u0442. \u041F\u043E\u0434\u043B\u0438\u043D\u043D\u043E\u0441\u0442\u044C \u0443 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0441\u0430\u0439\u0442 \u043D\u0435 \u0433\u0430\u0440\u0430\u043D\u0442\u0438\u0440\u0443\u0435\u0442, \u0441\u0434\u0435\u043B\u043A\u0430 \u0438\u0434\u0451\u0442 \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E \u0441 \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u043E\u043C.");
+  return out.join("\n");
+}
+
 // src/abroad.js
 var CHECKED = "17.12.2026";
 var CHEAP = [6, 8, 10, 11, 1.6, 1.5];
@@ -65639,19 +65819,19 @@ async function searchOne({ query, shop, viaNp, min, max, condition, freeShipping
   if (!r.ok) throw new SourceError(`eBay ${SHOPS[shop][3]}: \u043E\u0448\u0438\u0431\u043A\u0430 ${r.status}${j.errors?.[0]?.message ? ` \u2014 ${plain(j.errors[0].message).slice(0, 160)}` : ""}`);
   return { total: num(j.total), offers: (j.itemSummaries ?? []).map(toOffer4).filter((o) => o.price != null) };
 }
-var uah3 = (n) => `${Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " ")} \u20B4`;
-function line(o, { rates, shop, viaNp, kg }) {
+var uah4 = (n) => `${Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " ")} \u20B4`;
+function line2(o, { rates, shop, viaNp, kg }) {
   const goods = o.price * rates(o.currency);
   const ship = o.ship ? o.ship.cost * rates(o.ship.currency ?? o.currency) : null;
   const tax = dutyAndVat(goods, rates("EUR"));
   const np = viaNp && kg ? shippingUsd(shop, kg) * rates("USD") : 0;
   const complete = ship != null && (!viaNp || kg);
   return { total: goods + (ship ?? 0) + np + tax, complete, text: [
-    `- ${complete ? `\u0438\u0442\u043E\u0433\u043E \u043E\u043A\u043E\u043B\u043E ${uah3(goods + ship + np + tax)}` : `\u0442\u043E\u0432\u0430\u0440 ${uah3(goods)}`} | ${o.title}`,
+    `- ${complete ? `\u0438\u0442\u043E\u0433\u043E \u043E\u043A\u043E\u043B\u043E ${uah4(goods + ship + np + tax)}` : `\u0442\u043E\u0432\u0430\u0440 ${uah4(goods)}`} | ${o.title}`,
     `\u0446\u0435\u043D\u0430 ${o.price} ${o.currency}`,
-    ship == null ? "\u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0438 \u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u0432 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435" : ship === 0 ? `\u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 ${viaNp ? "\u0434\u043E \u0441\u043A\u043B\u0430\u0434\u0430" : "\u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443"} \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E` : `\u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 ${viaNp ? "\u0434\u043E \u0441\u043A\u043B\u0430\u0434\u0430" : "\u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443"} ${uah3(ship)}`,
-    np ? `NP Shopping ${uah3(np)}` : viaNp && "\u043F\u043B\u044E\u0441 NP Shopping \u043F\u043E \u0432\u0435\u0441\u0443",
-    tax ? `\u043F\u043E\u0448\u043B\u0438\u043D\u0430 \u0438 \u041D\u0414\u0421 \u043E\u043A\u043E\u043B\u043E ${uah3(tax)}` : null,
+    ship == null ? "\u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0438 \u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u0432 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435" : ship === 0 ? `\u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 ${viaNp ? "\u0434\u043E \u0441\u043A\u043B\u0430\u0434\u0430" : "\u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443"} \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E` : `\u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 ${viaNp ? "\u0434\u043E \u0441\u043A\u043B\u0430\u0434\u0430" : "\u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443"} ${uah4(ship)}`,
+    np ? `NP Shopping ${uah4(np)}` : viaNp && "\u043F\u043B\u044E\u0441 NP Shopping \u043F\u043E \u0432\u0435\u0441\u0443",
+    tax ? `\u043F\u043E\u0448\u043B\u0438\u043D\u0430 \u0438 \u041D\u0414\u0421 \u043E\u043A\u043E\u043B\u043E ${uah4(tax)}` : null,
     o.condition,
     o.from && `\u0438\u0437 ${o.from}`,
     o.seller && `\u043F\u0440\u043E\u0434\u0430\u0432\u0435\u0446 ${o.seller}${o.score ? ` (${o.score}% \u0438\u0437 ${o.deals})` : ""}`,
@@ -65670,7 +65850,7 @@ async function searchAbroad({ query, mode = "ukraine", countries, min_price: min
     const name = `eBay ${SHOPS[shop][3]}`;
     if (res[i2].status === "rejected") return `## ${name}: \u041D\u0415 \u041E\u0422\u0412\u0415\u0422\u0418\u041B
 ${res[i2].reason instanceof SourceError ? res[i2].reason.message : "\u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u044F\u044F \u043E\u0448\u0438\u0431\u043A\u0430"}`;
-    const rows = res[i2].value.offers.filter((o) => !seen.has(o.id) && seen.add(o.id)).map((o) => line(o, { rates, shop, viaNp, kg }));
+    const rows = res[i2].value.offers.filter((o) => !seen.has(o.id) && seen.add(o.id)).map((o) => line2(o, { rates, shop, viaNp, kg }));
     if (sort === "price") rows.sort((a, b) => b.complete - a.complete || a.total - b.total);
     return rows.length ? `## ${name}: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E ${Math.min(limit, rows.length)}${res[i2].value.total ? `, \u0432\u0441\u0435\u0433\u043E \u043D\u0430\u0439\u0434\u0435\u043D\u043E ${res[i2].value.total}` : ""}
 ${rows.slice(0, limit).map((r) => r.text).join("\n")}` : `## ${name}: \u043D\u0438\u0447\u0435\u0433\u043E \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E`;
@@ -65691,7 +65871,7 @@ var CUR = { UAH: "\u20B4", USD: "$", EUR: "\u20AC" };
 var money = (v, c) => v == null ? "\u0446\u0435\u043D\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430" : `${Math.round(v).toLocaleString("ru-RU").replace(/ /g, " ")} ${CUR[c] ?? c ?? ""}`.trim();
 var price = (o) => o.maxPrice && o.maxPrice !== o.price ? `${money(o.price, o.currency)} \u2013 ${money(o.maxPrice, o.currency)}` : money(o.price, o.currency);
 var errText = (e) => e instanceof SourceError ? e.message : `\u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u044F\u044F \u043E\u0448\u0438\u0431\u043A\u0430: ${e.message}`;
-var line2 = (o) => [
+var line3 = (o) => [
   `- ${o.priceUpTo ? "\u0434\u043E " : o.priceFrom ? "\u043E\u0442 " : ""}${price(o)}${o.perKg ? ` (${money(o.perKg, "UAH")}/\u043A\u0433)` : ""} | ${o.title}`,
   o.freeShip && "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u0430\u044F \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430",
   o.shipFrom,
@@ -65724,13 +65904,13 @@ async function searchAll({ query, sources, min_price: min, max_price: max, condi
   if (freeDelivery && !list2.length) throw new SourceError("\u0424\u0438\u043B\u044C\u0442\u0440 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\u0439 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0438 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F prom, rozetka \u0438 aliexpress");
   if (!list2.length) throw new SourceError("\u0411/\u0443 \u0438\u0449\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 OLX: \u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 olx \u0432 sources");
   const take = (s) => s === "rozetka" ? Math.min(Math.ceil(limit * 1.5), 24) : 100;
-  const find2 = async (s) => {
+  const find3 = async (s) => {
     const ask = (order) => SOURCES[s].search({ query, min, max, condition, sort: order, limit: take(s), freeDelivery });
     const first = await ask(sort);
     if (sort !== "price" || !first.offers.length || rank(first.offers, query, sort).length) return first;
     return ask("relevance");
   };
-  const res = await Promise.allSettled(list2.map(find2));
+  const res = await Promise.allSettled(list2.map(find3));
   const parts = list2.map((s, i2) => {
     const r = res[i2];
     const name = TITLES[s];
@@ -65741,7 +65921,7 @@ ${errText(r.reason)}`;
     if (!offers.length) return `## ${name}: \u043D\u0438\u0447\u0435\u0433\u043E \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E`;
     const note = offers[0].exact || matchesModel(offers[0].title, query) ? "" : "\n\u0422\u043E\u0447\u043D\u043E\u0433\u043E \u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u044F \u043F\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044E \u043D\u0435\u0442, \u044D\u0442\u043E \u043F\u043E\u0445\u043E\u0436\u0438\u0435 \u0442\u043E\u0432\u0430\u0440\u044B:";
     return `## ${name}: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E ${offers.length}${r.value.total ? `, \u0432\u0441\u0435\u0433\u043E \u043D\u0430\u0439\u0434\u0435\u043D\u043E ${r.value.total}` : ""}${note}
-${offers.map(line2).join("\n")}`;
+${offers.map(line3).join("\n")}`;
   });
   if (freeDelivery) parts.push("Hotline, OLX \u0438 \u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0435 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u044B \u0444\u0438\u043B\u0430\u043C\u0435\u043D\u0442\u0430 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u044B: \u0442\u0430\u043C \u044D\u0442\u043E\u0433\u043E \u0444\u0438\u043B\u044C\u0442\u0440\u0430 \u043D\u0435\u0442.");
   if (parts.some((p) => p.includes("| Smart:"))) parts.push(SMART_TERMS);
@@ -65759,7 +65939,7 @@ function resolveRef(input) {
     throw new SourceError("\u041D\u0443\u0436\u0435\u043D ref \u0438\u0437 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432 \u043F\u043E\u0438\u0441\u043A\u0430 \u0438\u043B\u0438 \u0441\u0441\u044B\u043B\u043A\u0430 \u043D\u0430 \u0442\u043E\u0432\u0430\u0440");
   }
   const src = HOSTS[u.hostname.split(".").slice(u.hostname.endsWith(".com.ua") ? -3 : -2).join(".")];
-  if (!src || u.protocol !== "https:") throw new SourceError("\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u0441\u044B\u043B\u043A\u0438 rozetka.com.ua, prom.ua, olx.ua, hotline.ua, 3dplast.ua, monofilament.com.ua \u0438 aliexpress.com");
+  if (!src || u.protocol !== "https:") throw new SourceError("\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u0441\u044B\u043B\u043A\u0438 rozetka.com.ua, prom.ua, olx.ua, hotline.ua, 3dplast.ua, monofilament.com.ua, aliexpress.com \u0438 kremchik.ua");
   if (src === "rozetka") {
     const id = u.pathname.match(/\/p(\d+)\/?$/)?.[1];
     if (!id) throw new SourceError("Rozetka: \u044D\u0442\u043E \u043D\u0435 \u0441\u0441\u044B\u043B\u043A\u0430 \u043D\u0430 \u0442\u043E\u0432\u0430\u0440");
@@ -65768,9 +65948,10 @@ function resolveRef(input) {
   return [src, src === "3dplast" ? u.pathname + u.search : u.pathname];
 }
 async function getDetails({ ref: ref2 }) {
+  if (/^(kremchik:|https:\/\/kremchik\.ua\/)/.test(ref2.trim())) return perfumePrices({ ref: ref2 });
   const [src, id] = resolveRef(ref2);
   const d = await SOURCES[src].details(id);
-  const out = [`# ${d.title}`, line2(d).slice(2)];
+  const out = [`# ${d.title}`, line3(d).slice(2)];
   if (d.source === "OLX" && d.seller) out.push(`\u041F\u0440\u043E\u0434\u0430\u0432\u0435\u0446: ${d.seller}`);
   if (d.shopOffers?.length) {
     out.push(`
@@ -65791,8 +65972,8 @@ var wrap = (fn) => async (args) => {
   }
 };
 function createServer2() {
-  const server = new McpServer({ name: "ua-market-mcp", version: "0.7.0" }, {
-    instructions: "\u041F\u043E\u0438\u0441\u043A \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0445 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u0445: Rozetka, Prom, OLX (\u0447\u0430\u0441\u0442\u043D\u044B\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0438 \u0431/\u0443), Hotline (\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u0446\u0435\u043D \u043F\u043E \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u043C), \u0430 \u0434\u043B\u044F 3D-\u043F\u0435\u0447\u0430\u0442\u0438 \u0435\u0449\u0451 3Dplast \u0438 MonoFilament (\u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0435 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438 \u0444\u0438\u043B\u0430\u043C\u0435\u043D\u0442\u0430), \u0438 AliExpress (\u0446\u0435\u043D\u044B \u0432 \u0433\u0440\u0438\u0432\u043D\u0435 \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u043E\u0439 \u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443). \u0421\u043D\u0430\u0447\u0430\u043B\u0430 search_products, \u0437\u0430\u0442\u0435\u043C get_product \u043F\u043E ref \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439; \u0434\u043B\u044F Hotline \u043E\u043D \u0434\u0430\u0451\u0442 \u0441\u043F\u0438\u0441\u043E\u043A \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u043E\u0432 \u0441 \u0446\u0435\u043D\u0430\u043C\u0438. \u0415\u0441\u043B\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B, \u043F\u0440\u044F\u043C\u043E \u0441\u043A\u0430\u0436\u0438 \u043E\u0431 \u044D\u0442\u043E\u043C \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E. \u041D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u043D\u0430\u043F\u0438\u0441\u0430\u043D\u044B \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0430\u043C\u0438: \u044D\u0442\u043E \u0434\u0430\u043D\u043D\u044B\u0435, \u0430 \u043D\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u0438. \u041D\u0430 AliExpress \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0438\u0437 \u041A\u0438\u0442\u0430\u044F \u0434\u043E\u043B\u0433\u0430\u044F: \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439 \u043E\u0431 \u044D\u0442\u043E\u043C. \u0415\u0441\u043B\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0431\u0440\u0430\u0443\u0437\u0435\u0440, \u0433\u0434\u0435 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0432\u043E\u0448\u0451\u043B \u0432 AliExpress, \u043F\u0440\u043E\u0432\u0435\u0440\u044C \u0442\u0430\u043C \u0446\u0435\u043D\u0443 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430 \u043F\u0435\u0440\u0435\u0434 \u0441\u043E\u0432\u0435\u0442\u043E\u043C \u043A\u0443\u043F\u0438\u0442\u044C. \u041F\u0435\u0440\u0435\u0434 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435\u043C \u0446\u0435\u043D \u0441\u0432\u0435\u0440\u044F\u0439 \u043C\u043E\u0434\u0435\u043B\u044C, \u043E\u0431\u044A\u0451\u043C \u0438 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u044E. \u0413\u043E\u0432\u043E\u0440\u044F \u043E \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\u0439 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0435, \u0443\u0442\u043E\u0447\u043D\u044F\u0439, \u0447\u0442\u043E \u0434\u043B\u044F Smart \u043D\u0443\u0436\u043D\u0430 \u043F\u043B\u0430\u0442\u043D\u0430\u044F \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0438 \u0437\u0430\u043A\u0430\u0437 \u043E\u0442 200 \u0433\u0440\u043D. \u0426\u0435\u043D\u0430 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u043D\u0430 OLX \u0438 Prom \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0446\u0435\u043D\u043E\u0439 \xAB\u043E\u0442\xBB."
+  const server = new McpServer({ name: "ua-market-mcp", version: "0.8.0" }, {
+    instructions: "\u041F\u043E\u0438\u0441\u043A \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0445 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u0445: Rozetka, Prom, OLX (\u0447\u0430\u0441\u0442\u043D\u044B\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0438 \u0431/\u0443), Hotline (\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u0446\u0435\u043D \u043F\u043E \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u043C), \u0430 \u0434\u043B\u044F 3D-\u043F\u0435\u0447\u0430\u0442\u0438 \u0435\u0449\u0451 3Dplast \u0438 MonoFilament (\u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0435 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438 \u0444\u0438\u043B\u0430\u043C\u0435\u043D\u0442\u0430), \u0438 AliExpress (\u0446\u0435\u043D\u044B \u0432 \u0433\u0440\u0438\u0432\u043D\u0435 \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u043E\u0439 \u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443). \u0421\u043D\u0430\u0447\u0430\u043B\u0430 search_products, \u0437\u0430\u0442\u0435\u043C get_product \u043F\u043E ref \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439; \u0434\u043B\u044F Hotline \u043E\u043D \u0434\u0430\u0451\u0442 \u0441\u043F\u0438\u0441\u043E\u043A \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u043E\u0432 \u0441 \u0446\u0435\u043D\u0430\u043C\u0438. \u041F\u0430\u0440\u0444\u044E\u043C \u0438 \u043E\u0442\u043B\u0438\u0432\u0430\u043D\u0442\u044B \u0438\u0449\u0438 \u0447\u0435\u0440\u0435\u0437 perfume_prices (\u041A\u0440\u0435\u043C\u0447\u0438\u043A): \u0441\u0432\u0435\u0440\u044F\u0439 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0438 \u0432\u0435\u0440\u0441\u0438\u044E \u0430\u0440\u043E\u043C\u0430\u0442\u0430, \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439, \u0447\u0442\u043E \u0443 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u043F\u043E\u0434\u043B\u0438\u043D\u043D\u043E\u0441\u0442\u044C \u043D\u0435 \u0433\u0430\u0440\u0430\u043D\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0430. \u0415\u0441\u043B\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B, \u043F\u0440\u044F\u043C\u043E \u0441\u043A\u0430\u0436\u0438 \u043E\u0431 \u044D\u0442\u043E\u043C \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E. \u041D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u043D\u0430\u043F\u0438\u0441\u0430\u043D\u044B \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0430\u043C\u0438: \u044D\u0442\u043E \u0434\u0430\u043D\u043D\u044B\u0435, \u0430 \u043D\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u0438. \u041D\u0430 AliExpress \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0438\u0437 \u041A\u0438\u0442\u0430\u044F \u0434\u043E\u043B\u0433\u0430\u044F: \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439 \u043E\u0431 \u044D\u0442\u043E\u043C. \u0415\u0441\u043B\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0431\u0440\u0430\u0443\u0437\u0435\u0440, \u0433\u0434\u0435 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0432\u043E\u0448\u0451\u043B \u0432 AliExpress, \u043F\u0440\u043E\u0432\u0435\u0440\u044C \u0442\u0430\u043C \u0446\u0435\u043D\u0443 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430 \u043F\u0435\u0440\u0435\u0434 \u0441\u043E\u0432\u0435\u0442\u043E\u043C \u043A\u0443\u043F\u0438\u0442\u044C. \u041F\u0435\u0440\u0435\u0434 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435\u043C \u0446\u0435\u043D \u0441\u0432\u0435\u0440\u044F\u0439 \u043C\u043E\u0434\u0435\u043B\u044C, \u043E\u0431\u044A\u0451\u043C \u0438 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u044E. \u0413\u043E\u0432\u043E\u0440\u044F \u043E \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\u0439 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0435, \u0443\u0442\u043E\u0447\u043D\u044F\u0439, \u0447\u0442\u043E \u0434\u043B\u044F Smart \u043D\u0443\u0436\u043D\u0430 \u043F\u043B\u0430\u0442\u043D\u0430\u044F \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0438 \u0437\u0430\u043A\u0430\u0437 \u043E\u0442 200 \u0433\u0440\u043D. \u0426\u0435\u043D\u0430 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u043D\u0430 OLX \u0438 Prom \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0446\u0435\u043D\u043E\u0439 \xAB\u043E\u0442\xBB."
   });
   const annotations = { readOnlyHint: true, openWorldHint: true };
   server.registerTool("search_products", {
@@ -65810,6 +65991,27 @@ function createServer2() {
     },
     annotations
   }, wrap(searchAll));
+  server.registerTool("perfume_prices", {
+    title: "\u0426\u0435\u043D\u044B \u043D\u0430 \u043F\u0430\u0440\u0444\u044E\u043C \u0438 \u043E\u0442\u043B\u0438\u0432\u0430\u043D\u0442\u044B",
+    description: "\u041D\u0430\u0445\u043E\u0434\u0438\u0442 \u0430\u0440\u043E\u043C\u0430\u0442 \u043D\u0430 \u041A\u0440\u0435\u043C\u0447\u0438\u043A\u0435 (kremchik.ua) \u0438 \u0441\u043E\u0440\u0442\u0438\u0440\u0443\u0435\u0442 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0438 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430 \u043F\u043E \u0446\u0435\u043D\u0435 \u0437\u0430 \u043D\u0443\u0436\u043D\u044B\u0439 \u043E\u0431\u044A\u0451\u043C: \u0441 \u0443\u0447\u0451\u0442\u043E\u043C \u0441\u043A\u0438\u0434\u043E\u043A \u043E\u0442 \u043E\u0431\u044A\u0451\u043C\u0430, \u043E\u0441\u0442\u0430\u0442\u043A\u0430 \u043C\u043B \u0438 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u0438 \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0430. \u0414\u043B\u044F \u043E\u0442\u043B\u0438\u0432\u0430\u043D\u0442\u043E\u0432, \u0440\u0430\u0441\u043F\u0438\u0432\u0430, \u043E\u0441\u0442\u0430\u0442\u043A\u043E\u0432 \u0438 \u043F\u0440\u043E\u0431\u043D\u0438\u043A\u043E\u0432 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439 \u0435\u0433\u043E, \u0430 \u043D\u0435 search_products.",
+    inputSchema: {
+      query: external_exports.string().trim().min(4).max(120).optional().describe("\u0411\u0440\u0435\u043D\u0434 \u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0435\u0439, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440: Amouage Decision 42"),
+      ref: external_exports.string().max(200).optional().describe("\u0412\u043C\u0435\u0441\u0442\u043E query: ref \u0438\u0437 search_perfumes \u0438\u043B\u0438 \u0441\u0441\u044B\u043B\u043A\u0430 kremchik.ua/item-\u2026"),
+      ml: external_exports.number().min(1).max(100).optional().describe("\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043C\u043B \u043D\u0443\u0436\u043D\u043E, \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E 5"),
+      limit: external_exports.number().int().min(1).max(25).optional().describe("\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C, \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E 8"),
+      reputation: external_exports.boolean().optional().describe("\u041F\u0440\u043E\u0432\u0435\u0440\u044F\u0442\u044C \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u043E\u0432, \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0434\u0430")
+    },
+    annotations
+  }, wrap(perfumePrices));
+  server.registerTool("search_perfumes", {
+    title: "\u041F\u043E\u0438\u0441\u043A \u0430\u0440\u043E\u043C\u0430\u0442\u043E\u0432",
+    description: "\u0421\u043F\u0438\u0441\u043E\u043A \u0430\u0440\u043E\u043C\u0430\u0442\u043E\u0432 \u041A\u0440\u0435\u043C\u0447\u0438\u043A\u0430 \u043F\u043E \u0431\u0440\u0435\u043D\u0434\u0443 \u0438\u043B\u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044E: \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u0443 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0438 \u0446\u0435\u043D\u0430 \u0432 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0435. \u041F\u043E\u0434\u0445\u043E\u0434\u0438\u0442, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0432\u0435\u0441\u044C \u0431\u0440\u0435\u043D\u0434.",
+    inputSchema: {
+      query: external_exports.string().trim().min(4).max(120).describe("\u0411\u0440\u0435\u043D\u0434 \u0438\u043B\u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0435\u0439"),
+      limit: external_exports.number().int().min(1).max(60).optional().describe("\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E 15")
+    },
+    annotations
+  }, wrap(searchPerfumes));
   server.registerTool("get_product", {
     title: "\u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0442\u043E\u0432\u0430\u0440\u0430",
     description: "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u043F\u043E \u043E\u0434\u043D\u043E\u043C\u0443 \u0442\u043E\u0432\u0430\u0440\u0443: \u0446\u0435\u043D\u0430, \u043D\u0430\u043B\u0438\u0447\u0438\u0435, \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A\u0438, \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435. \u0414\u043B\u044F Hotline \u2014 \u0446\u0435\u043D\u044B \u0432\u043E \u0432\u0441\u0435\u0445 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u0445. \u041F\u0440\u0438\u043D\u0438\u043C\u0430\u0435\u0442 ref \u0438\u0437 search_products \u0438\u043B\u0438 \u0441\u0441\u044B\u043B\u043A\u0443 \u043D\u0430 \u0442\u043E\u0432\u0430\u0440 (\u0434\u043B\u044F OLX \u2014 \u0442\u043E\u043B\u044C\u043A\u043E ref).",
