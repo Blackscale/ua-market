@@ -1,4 +1,6 @@
-const UA = "Mozilla/5.0 (compatible; ua-market-mcp/0.8; personal use)";
+import { VERSION } from "./version.js";
+
+const UA = `Mozilla/5.0 (compatible; ua-market-mcp/${VERSION}; personal use)`;
 const CACHE_MS = 5 * 60_000;
 const GAP_MS = 250; // пауза между стартами запросов к одному хосту
 const CACHE_MAX = 40_000_000; // символов: страницы AliExpress весят около мегабайта
@@ -42,7 +44,12 @@ export async function getText(url, headers = {}, { body: post, gap, ttl = CACHE_
   }
   // Защиту от ботов не обходим: сообщаем о ней и не повторяем запрос.
   if (res.headers.get("cf-mitigated") === "challenge") throw new SourceError(`${host}: сайт показал проверку на бота, данных нет`);
-  if (res.status === 403) throw new SourceError(`${host}: доступ с этого IP заблокирован (403)`);
+  if (res.status === 403) {
+    const h = (n) => res.headers.get(n) ?? "-";
+    const said = body.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+    console.error(`${host}: 403 | server: ${h("server")} | x-cache: ${h("x-cache")} | тип: ${h("content-type")} | ответ: ${said}`);
+    throw new SourceError(`${host}: сайт отказал этому устройству (403), подробности в журнале`);
+  }
   if (res.status === 429) throw new SourceError(`${host}: слишком много запросов (429), попробуйте позже`);
   if (!res.ok) throw new SourceError(`${host}: HTTP ${res.status}`);
   cacheSize += body.length;

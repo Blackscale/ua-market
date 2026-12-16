@@ -1,13 +1,14 @@
 {
   "name": "ua-market-mcp",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "MCP: пошук і порівняння цін на Rozetka, Prom, OLX та Hotline",
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/index.cjs",
-    "test": "node --test",
-    "build:ha": "esbuild src/serve.js --bundle --platform=node --target=node20 --format=cjs --outfile=ha/ua_market/server.cjs"
+    "build": "esbuild src/main.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/core.cjs && esbuild src/launcher.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/index.cjs",
+    "build:ha": "esbuild src/serve.js --bundle --platform=node --target=node20 --format=cjs --outfile=ha/ua_market/server.cjs",
+    "release": "npm run build && npm run build:ha && node scripts/release.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

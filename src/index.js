@@ -1,3 +1,4 @@
+import { VERSION } from "./version.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import * as rozetka from "./rozetka.js";
@@ -125,7 +126,7 @@ const wrap = (fn) => async (args) => {
 };
 
 export function createServer() {
-  const server = new McpServer({ name: "ua-market-mcp", version: "0.8.0" }, {
+  const server = new McpServer({ name: "ua-market-mcp", version: VERSION }, {
     instructions:
       "Поиск товаров в украинских магазинах: Rozetka, Prom, OLX (частные объявления и б/у), Hotline (сравнение цен по магазинам), а для 3D-печати ещё 3Dplast и MonoFilament (украинские производители филамента), и AliExpress (цены в гривне с доставкой в Украину). " +
       "Сначала search_products, затем get_product по ref интересных позиций; для Hotline он даёт список магазинов с ценами. " +
