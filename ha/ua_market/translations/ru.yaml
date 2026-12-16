@@ -1,0 +1,13 @@
+configuration:
+  public_url:
+    name: Адрес из KeenDNS
+    description: Например, https://market.имя.keenetic.link — без /mcp на конце
+  password:
+    name: Пароль для входа
+    description: Не короче 12 символов. Его спросит страница входа, когда вы подключите Claude. Смена пароля отключает все прежние входы.
+  ebay_client_id:
+    name: eBay App ID
+    description: Необязательно, нужен для поиска за границей
+  ebay_client_secret:
+    name: eBay Cert ID
+    description: Необязательно

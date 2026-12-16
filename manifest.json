@@ -1,0 +1,72 @@
+{
+  "manifest_version": "0.3",
+  "name": "ua-market-mcp",
+  "display_name": "UA Market: Rozetka, Prom, OLX, Hotline",
+  "version": "0.7.0",
+  "description": "Поиск и сравнение цен на Rozetka, Prom, OLX, Hotline, AliExpress, 3Dplast и MonoFilament",
+  "long_description": "Ищет товары сразу на украинских площадках и AliExpress и показывает цены по магазинам через Hotline. Запросы о филаменте для 3D-печати идут ещё на 3Dplast и MonoFilament. Только чтение: ничего не покупает, аккаунты и пароли не нужны. За границей ищет на eBay, если указать бесплатный ключ разработчика.",
+  "author": {
+    "name": "Kirill"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.cjs"
+      ],
+      "env": {
+        "EBAY_CLIENT_ID": "${user_config.ebay_client_id}",
+        "EBAY_CLIENT_SECRET": "${user_config.ebay_client_secret}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Поиск товара на Rozetka, Prom, OLX, Hotline и AliExpress; для филамента ещё 3Dplast и MonoFilament"
+    },
+    {
+      "name": "get_product",
+      "description": "Карточка товара; для Hotline — цены во всех магазинах"
+    },
+    {
+      "name": "search_abroad",
+      "description": "Поиск на eBay в США, Европе и Канаде с ценой в гривнах (нужен бесплатный ключ eBay)"
+    },
+    {
+      "name": "abroad_cost",
+      "description": "Полная цена товара из-за границы с доставкой NP Shopping, пошлиной и НДС"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  },
+  "user_config": {
+    "ebay_client_id": {
+      "type": "string",
+      "title": "eBay App ID (Client ID)",
+      "description": "Необязательно. Раздел Production на developer.ebay.com/my/keys",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "ebay_client_secret": {
+      "type": "string",
+      "title": "eBay Cert ID (Client Secret)",
+      "description": "Необязательно. Там же, поле Cert ID",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
+}

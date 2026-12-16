@@ -1,0 +1,10 @@
+node_modules/
+
+package-lock.json
+.mcpbignore
+ha/
+src/auth.js
+src/app.js
+src/serve.js
+repository.yaml
+.gitignore

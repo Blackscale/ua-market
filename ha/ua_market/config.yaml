@@ -1,0 +1,23 @@
+name: UA Market
+version: "0.7.0"
+slug: ua_market
+description: Поиск и сравнение цен в магазинах для Claude
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: true
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: Вход для роутера (KeenDNS)
+watchdog: http://[HOST]:[PORT:8099]/health
+options:
+  public_url: null
+  password: null
+schema:
+  public_url: url
+  password: password
+  ebay_client_id: str?
+  ebay_client_secret: password?
