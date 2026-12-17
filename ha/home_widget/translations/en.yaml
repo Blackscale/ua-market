@@ -1,0 +1,31 @@
+configuration:
+  public_url:
+    name: "Public address"
+  password:
+    name: "Sign-in password"
+  battery:
+    name: "Battery level"
+  load:
+    name: "Load"
+  grid:
+    name: "Grid power"
+  capacity_wh:
+    name: "Battery capacity, Wh"
+  outages:
+    name: "Outage calendar"
+  temperature:
+    name: "Room temperature"
+  humidity:
+    name: "Room humidity"
+  climate:
+    name: "Air conditioner"
+  water:
+    name: "Hot water"
+  homework:
+    name: "Homework list"
+  shifts:
+    name: "Work shifts"
+  parcels:
+    name: "Parcels to collect"
+  door_script:
+    name: "Open the door"

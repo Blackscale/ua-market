@@ -27,7 +27,7 @@ export function allowedRedirect(uri) {
   } catch { return false; }
 }
 
-const page = (body) => `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вход в UA Market</title><style>
+const page = (body, name) => `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вход в ${esc(name)}</title><style>
 :root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:Canvas;color:CanvasText}
 main{width:min(22rem,calc(100vw - 3rem))}h1{font-size:1.4rem;margin:0 0 .5rem}label{display:block;margin:1.25rem 0 .35rem;font-weight:600}
 input{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;border:1px solid GrayText;border-radius:8px}
@@ -40,8 +40,9 @@ export class OwnerAuth {
   #fails = [];
   #salt; #hash; #file; #state;
 
-  constructor({ password, file, resource }) {
+  constructor({ password, file, resource, name = "UA Market", asks = "доступ к поиску по магазинам", scope = "search" }) {
     this.resource = resource;
+    this.name = name; this.asks = asks; this.scope = scope;
     this.#file = file;
     let saved = null;
     try { saved = JSON.parse(readFileSync(file, "utf8")); } catch (e) { if (e.code !== "ENOENT") console.error(`Список входов не прочитан, начинаю новый: ${e.message}`); }
@@ -86,11 +87,11 @@ export class OwnerAuth {
     res.status(status).set({
       "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
-    }).type("html").send(page(`<h1>UA Market</h1><p>Claude просит доступ к поиску по магазинам. После входа вы вернётесь на <b>${esc(host)}</b>.</p>
+    }).type("html").send(page(`<h1>${esc(this.name)}</h1><p>Claude просит ${esc(this.asks)}. После входа вы вернётесь на <b>${esc(host)}</b>.</p>
 ${local ? "<p class=err>Это вход из программы на вашем компьютере. Продолжайте, только если вы сами её подключаете.</p>" : ""}
 <form method="post" action="login"><input type="hidden" name="id" value="${esc(id)}"><label for="p">Пароль из настроек приложения</label>
 <input id="p" name="password" type="password" autocomplete="current-password" required autofocus ${error ? 'aria-describedby="e" aria-invalid="true"' : ""}>
-${error ? `<p id="e" class="err" role="alert">${esc(error)}</p>` : ""}<button>Разрешить доступ</button></form>`));
+${error ? `<p id="e" class="err" role="alert">${esc(error)}</p>` : ""}<button>Разрешить доступ</button></form>`, this.name));
   }
 
   async authorize(client, params, res) {
@@ -106,14 +107,14 @@ ${error ? `<p id="e" class="err" role="alert">${esc(error)}</p>` : ""}<button>Р
   login = (req, res) => {
     const id = String(req.body?.id ?? "");
     const f = this.#forms.get(id);
-    if (!f || f.exp < now()) return res.status(400).type("html").send(page("<h1>Страница устарела</h1><p>Вернитесь в Claude и нажмите «Подключить» ещё раз.</p>"));
+    if (!f || f.exp < now()) return res.status(400).type("html").send(page("<h1>Страница устарела</h1><p>Вернитесь в Claude и нажмите «Подключить» ещё раз.</p>", this.name));
     this.#fails = this.#fails.filter((t) => t > now() - FAIL_WINDOW_S);
     if (this.#fails.length >= FAILS) return this.#form(res, id, f, "Слишком много неверных попыток. Подождите 15 минут.", 429);
     const given = scryptSync(String(req.body?.password ?? "").slice(0, 200), this.#salt, 32);
     if (!timingSafeEqual(given, this.#hash)) {
       this.#fails.push(now());
       console.error("Вход: неверный пароль");
-      return this.#form(res, id, f, "Пароль не подошёл. Проверьте его в настройках приложения UA Market.", 401);
+      return this.#form(res, id, f, `Пароль не подошёл. Проверьте его в настройках приложения ${this.name}.`, 401);
     }
     this.#forms.delete(id);
     const code = token();
@@ -142,7 +143,7 @@ ${error ? `<p id="e" class="err" role="alert">${esc(error)}</p>` : ""}<button>Р
     this.#state.access[sha(access_token)] = { client, exp: t + ACCESS_S };
     this.#state.refresh[sha(refresh_token)] = { client, exp: t + REFRESH_S };
     this.#save();
-    return { access_token, token_type: "Bearer", expires_in: ACCESS_S, refresh_token, scope: "search" };
+    return { access_token, token_type: "Bearer", expires_in: ACCESS_S, refresh_token, scope: this.scope };
   }
 
   async exchangeAuthorizationCode(client, code, _verifier, redirectUri, resource) {
@@ -164,7 +165,7 @@ ${error ? `<p id="e" class="err" role="alert">${esc(error)}</p>` : ""}<button>Р
   async verifyAccessToken(t) {
     const a = this.#state.access[sha(t)];
     if (!a || a.exp < now()) throw new InvalidTokenError("Token is invalid or expired");
-    return { token: t, clientId: a.client, scopes: ["search"], expiresAt: a.exp, resource: new URL(this.resource) };
+    return { token: t, clientId: a.client, scopes: [this.scope], expiresAt: a.exp, resource: new URL(this.resource) };
   }
 
   async revokeToken(client, { token: t }) {

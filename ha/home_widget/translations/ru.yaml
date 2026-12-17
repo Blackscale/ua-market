@@ -1,0 +1,46 @@
+configuration:
+  public_url:
+    name: "Адрес из KeenDNS"
+    description: "Например, https://home.имя.keenetic.link — без /mcp на конце"
+  password:
+    name: "Пароль для входа"
+    description: "Не короче 12 символов и не такой, как в UA Market. Его спросит страница входа, когда вы подключите Claude."
+  battery:
+    name: "Заряд станции"
+    description: "sensor, в процентах"
+  load:
+    name: "Нагрузка станции"
+    description: "sensor, в ваттах"
+  grid:
+    name: "Есть ли свет"
+    description: "sensor напряжения сети или binary_sensor"
+  capacity_wh:
+    name: "Ёмкость станции, Вт·ч"
+    description: "Нужна, чтобы посчитать, хватит ли заряда"
+  outages:
+    name: "Календарь отключений"
+    description: "calendar"
+  temperature:
+    name: "Температура в комнате"
+    description: "sensor"
+  humidity:
+    name: "Влажность в комнате"
+    description: "sensor"
+  climate:
+    name: "Кондиционер"
+    description: "climate. Добавляет кнопку включения"
+  water:
+    name: "Горячая вода"
+    description: "sensor, температура"
+  homework:
+    name: "Домашние задания"
+    description: "todo"
+  shifts:
+    name: "Рабочие смены"
+    description: "calendar"
+  parcels:
+    name: "Посылки к получению"
+    description: "sensor, количество"
+  door_script:
+    name: "Открыть подъезд"
+    description: "script. Необязательно: добавляет кнопку, которая открывает дверь"

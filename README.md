@@ -96,3 +96,9 @@ MCP-сервер для поиска товаров на Rozetka, Prom, OLX и H
 3. В Claude добавить коннектор с адресом `<public_url>/mcp`.
 
 Токены хранятся только в виде хэшей. Смена пароля отключает все прежние входы. Сборка: `npm run build:ha`.
+
+## Дом для виджета
+
+Папка `ha/home_widget` — отдельное приложение для Home Assistant OS: отдаёт Claude одну сводку дома (`home_status`) и, если вписать сущности, кнопки `set_ac` и `open_door`. Вход такой же, как у UA Market, порт 8098, свой адрес и свой пароль. Сам Home Assistant наружу не открывается, сущности задаются в настройках приложения.
+
+Выпуск версии: поднять номер в `src/home/version.js` и `ha/home_widget/config.yaml`, затем `npm test && npm run build:home`.

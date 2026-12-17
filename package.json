@@ -7,6 +7,7 @@
   "scripts": {
     "build": "esbuild src/main.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/core.cjs && esbuild src/launcher.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/index.cjs",
     "build:ha": "esbuild src/serve.js --bundle --platform=node --target=node20 --format=cjs --outfile=ha/ua_market/server.cjs",
+    "build:home": "esbuild src/home/serve.js --bundle --platform=node --target=node20 --format=cjs --outfile=ha/home_widget/server.cjs",
     "release": "npm run build && npm run build:ha && node scripts/release.mjs",
     "test": "node --test"
   },

@@ -1,0 +1,35 @@
+name: Дом для виджета
+version: "0.1.0"
+slug: home_widget
+description: Сводка дома и пара кнопок для виджета Claude на iPhone
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: true
+homeassistant_api: true
+ports:
+  8098/tcp: 8098
+ports_description:
+  8098/tcp: Вход для роутера (KeenDNS)
+watchdog: http://[HOST]:[PORT:8098]/health
+options:
+  public_url: null
+  password: null
+schema:
+  public_url: url
+  password: password
+  battery: str?
+  load: str?
+  grid: str?
+  capacity_wh: int(100,20000)?
+  outages: str?
+  temperature: str?
+  humidity: str?
+  climate: str?
+  water: str?
+  homework: str?
+  shifts: str?
+  parcels: str?
+  door_script: str?
