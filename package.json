@@ -1,6 +1,6 @@
 {
   "name": "ua-market-mcp",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "MCP: пошук і порівняння цін на Rozetka, Prom, OLX та Hotline",
   "type": "module",
   "license": "MIT",

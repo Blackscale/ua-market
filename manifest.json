@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "ua-market-mcp",
   "display_name": "UA Market: Rozetka, Prom, OLX, Hotline",
-  "version": "0.9.1",
-  "description": "Поиск и сравнение цен на Rozetka, Prom, OLX, Hotline, AliExpress, 3Dplast и MonoFilament, отливанты на Кремчике",
-  "long_description": "Ищет товары сразу на украинских площадках и AliExpress и показывает цены по магазинам через Hotline. Запросы о филаменте для 3D-печати идут ещё на 3Dplast и MonoFilament, парфюм и отливанты — на Кремчик. Только чтение: ничего не покупает, аккаунты и пароли не нужны. За границей ищет на eBay, если указать бесплатный ключ разработчика.",
+  "version": "0.10.0",
+  "description": "Поиск и сравнение цен на Rozetka, Prom, OLX, Hotline, AliExpress, 3Dplast, MonoFilament, SUNLU3D и Filament24, отливанты на Кремчике",
+  "long_description": "Ищет товары сразу на украинских площадках и AliExpress и показывает цены по магазинам через Hotline. Запросы о филаменте для 3D-печати идут ещё на 3Dplast, MonoFilament, SUNLU3D и Filament24, парфюм и отливанты — на Кремчик. Только чтение: ничего не покупает, аккаунты и пароли не нужны. За границей ищет на eBay, если указать бесплатный ключ разработчика.",
   "author": {
     "name": "Kirill"
   },
@@ -27,7 +27,7 @@
   "tools": [
     {
       "name": "search_products",
-      "description": "Поиск товара на Rozetka, Prom, OLX, Hotline и AliExpress; для филамента ещё 3Dplast и MonoFilament"
+      "description": "Поиск товара на Rozetka, Prom, OLX, Hotline и AliExpress; для филамента ещё 3Dplast, MonoFilament, SUNLU3D и Filament24"
     },
     {
       "name": "perfume_prices",

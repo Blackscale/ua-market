@@ -7,6 +7,8 @@ import * as olx from "./olx.js";
 import * as hotline from "./hotline.js";
 import * as plast from "./3dplast.js";
 import * as mono from "./monofilament.js";
+import * as sunlu3d from "./sunlu3d.js";
+import * as filament24 from "./filament24.js";
 import * as aliexpress from "./aliexpress.js";
 import { perfumePrices, searchPerfumes } from "./kremchik.js";
 import { landedCost, COUNTRIES } from "./abroad.js";
@@ -14,13 +16,13 @@ import { searchAbroad, EBAY_COUNTRIES } from "./ebay.js";
 import { SourceError } from "./http.js";
 import { matchesModel, matchShare } from "./util.js";
 
-const SOURCES = { rozetka, prom, olx, hotline, "3dplast": plast, monofilament: mono, aliexpress };
+const SOURCES = { rozetka, prom, olx, hotline, "3dplast": plast, monofilament: mono, sunlu3d, filament24, aliexpress };
 const NAMES = Object.keys(SOURCES);
 const FREE = ["rozetka", "prom", "aliexpress"];
 const ALI_TERMS = "AliExpress: выдача для доставки в Украину. Цена обычная, без скидки новичка; для вашего аккаунта возможна разница в несколько процентов. Если в лоте несколько объёмов или моделей, показана цена одного варианта, часто самого маленького: нужный может стоить заметно дороже. «до …» — обычную цену определить не удалось, это верхний предел. Срок доставки и цену своего варианта проверьте в карточке.";
 const SMART_TERMS = "Отметка Smart: доставка бесплатна только с платной подпиской Smart (общая для Rozetka и Prom) и при заказе от 200 ₴. Нет отметки — условия смотрите в карточке на сайте.";
-const TITLES = { rozetka: "Rozetka", prom: "Prom", olx: "OLX", hotline: "Hotline", "3dplast": "3Dplast", monofilament: "MonoFilament", aliexpress: "AliExpress" };
-const HOSTS = { "rozetka.com.ua": "rozetka", "prom.ua": "prom", "olx.ua": "olx", "hotline.ua": "hotline", "3dplast.ua": "3dplast", "monofilament.com.ua": "monofilament", "aliexpress.com": "aliexpress" };
+const TITLES = { rozetka: "Rozetka", prom: "Prom", olx: "OLX", hotline: "Hotline", "3dplast": "3Dplast", monofilament: "MonoFilament", sunlu3d: "SUNLU3D", filament24: "Filament24", aliexpress: "AliExpress" };
+const HOSTS = { "rozetka.com.ua": "rozetka", "prom.ua": "prom", "olx.ua": "olx", "hotline.ua": "hotline", "3dplast.ua": "3dplast", "monofilament.com.ua": "monofilament", "sunlu3d.com.ua": "sunlu3d", "filament24.com.ua": "filament24", "aliexpress.com": "aliexpress" };
 
 const CUR = { UAH: "₴", USD: "$", EUR: "€" };
 const money = (v, c) => (v == null ? "цена не указана" : `${Math.round(v).toLocaleString("ru-RU").replace(/ /g, " ")} ${CUR[c] ?? c ?? ""}`.trim());
@@ -86,18 +88,18 @@ export async function searchAll({ query, sources, min_price: min, max_price: max
 
 export function resolveRef(input) {
   const s = input.trim();
-  const m = s.match(/^(rozetka|prom|olx|hotline|3dplast|monofilament|aliexpress):(?!\/\/)(.+)$/);
+  const m = s.match(/^(rozetka|prom|olx|hotline|3dplast|monofilament|sunlu3d|filament24|aliexpress):(?!\/\/)(.+)$/);
   if (m) return [m[1], m[2]];
   let u;
   try { u = new URL(s); } catch { throw new SourceError("Нужен ref из результатов поиска или ссылка на товар"); }
   const src = HOSTS[u.hostname.split(".").slice(u.hostname.endsWith(".com.ua") ? -3 : -2).join(".")];
-  if (!src || u.protocol !== "https:") throw new SourceError("Поддерживаются только ссылки rozetka.com.ua, prom.ua, olx.ua, hotline.ua, 3dplast.ua, monofilament.com.ua, aliexpress.com и kremchik.ua");
+  if (!src || u.protocol !== "https:") throw new SourceError("Поддерживаются только ссылки rozetka.com.ua, prom.ua, olx.ua, hotline.ua, 3dplast.ua, monofilament.com.ua, sunlu3d.com.ua, filament24.com.ua, aliexpress.com и kremchik.ua");
   if (src === "rozetka") {
     const id = u.pathname.match(/\/p(\d+)\/?$/)?.[1];
     if (!id) throw new SourceError("Rozetka: это не ссылка на товар");
     return [src, id];
   }
-  return [src, src === "3dplast" ? u.pathname + u.search : u.pathname];
+  return [src, src === "3dplast" || src === "filament24" ? u.pathname + u.search : u.pathname];
 }
 
 export async function getDetails({ ref }) {
@@ -128,7 +130,7 @@ const wrap = (fn) => async (args) => {
 export function createServer() {
   const server = new McpServer({ name: "ua-market-mcp", version: VERSION }, {
     instructions:
-      "Поиск товаров в украинских магазинах: Rozetka, Prom, OLX (частные объявления и б/у), Hotline (сравнение цен по магазинам), а для 3D-печати ещё 3Dplast и MonoFilament (украинские производители филамента), и AliExpress (цены в гривне с доставкой в Украину). " +
+      "Поиск товаров в украинских магазинах: Rozetka, Prom, OLX (частные объявления и б/у), Hotline (сравнение цен по магазинам), а для 3D-печати ещё 3Dplast и MonoFilament (украинские производители филамента), SUNLU3D (только Sunlu) и Filament24 (только Bambu Lab), и AliExpress (цены в гривне с доставкой в Украину). " +
       "Ищи сразу на всех площадках: не указывай sources, если человек сам не назвал магазин; если всё же сузил поиск, скажи об этом. " +
       "Сначала search_products, затем get_product по ref интересных позиций; для Hotline он даёт список магазинов с ценами. " +
       "Парфюм и отливанты ищи через perfume_prices (Кремчик): сверяй название и версию аромата, напоминай, что у частников подлинность не гарантирована. " +
@@ -138,10 +140,10 @@ export function createServer() {
   const annotations = { readOnlyHint: true, openWorldHint: true };
   server.registerTool("search_products", {
     title: "Поиск товаров",
-    description: "Ищет товар одновременно на Rozetka, Prom, OLX, Hotline и AliExpress. Запросы о филаменте (PLA, PETG и т. п. без чужой марки) идут ещё на 3Dplast и MonoFilament; рядом с ценой там указана цена за кг. Запрос лучше писать коротко: бренд и модель. sort=price показывает сначала дешёвые и оставляет только товары, в названии которых есть все латинские слова и числа из запроса. Для OLX, Hotline и AliExpress сортируются только первые 40–60 подходящих результатов.",
+    description: "Ищет товар одновременно на Rozetka, Prom, OLX, Hotline и AliExpress. Запросы о филаменте (PLA, PETG и т. п. без чужой марки) идут ещё на 3Dplast и MonoFilament (рядом с ценой там цена за кг), SUNLU3D и Filament24; в этих двух указано, с катушкой товар или без, и это можно написать в запросе. Запрос лучше писать коротко: бренд и модель. sort=price показывает сначала дешёвые и оставляет только товары, в названии которых есть все латинские слова и числа из запроса. Для OLX, Hotline и AliExpress сортируются только первые 40–60 подходящих результатов.",
     inputSchema: {
       query: z.string().trim().min(2).max(150).describe("Что искать, например: bambu lab pla silk"),
-      sources: z.array(z.enum(NAMES)).min(1).optional().describe("Указывай, только если человек назвал магазин. По умолчанию поиск идёт везде, 3dplast и monofilament — только для филамента"),
+      sources: z.array(z.enum(NAMES)).min(1).optional().describe("Указывай, только если человек назвал магазин. По умолчанию поиск идёт везде, 3dplast, monofilament, sunlu3d и filament24 — только для филамента"),
       min_price: z.number().nonnegative().optional().describe("Цена от, грн"),
       max_price: z.number().positive().optional().describe("Цена до, грн"),
       condition: z.enum(["new", "used"]).optional().describe("Состояние для OLX; used ищет только на OLX"),
