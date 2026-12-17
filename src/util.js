@@ -26,12 +26,27 @@ export const inRange = (p, min, max) =>
 // Латиница и числа в запросе — это обычно бренд и модель. При сортировке по цене
 // требуем их в названии, иначе наверх всплывают посторонние дешёвые товары.
 export const modelTokens = (q) => (q.toLowerCase().match(/[a-z0-9][a-z0-9.+-]*/g) ?? []).map((t) => t.replace(/[.+-]+$/, "")).filter(Boolean);
+// Одно и то же продавцы пишут по-разному: NVMe и PCI-E, M.2 и M2, 1TB и 1000 ГБ.
+const sameAs = (w) => {
+  if (w === "nvme" || w === "pcie" || w === "pci-e") return ["nvme", "pcie", "pci-e", "pciexpress"];
+  if (w === "m2" || w === "m.2") return ["m.2", "m2"];
+  const c = w.match(/^(\d+(?:\.\d+)?)(tb|gb)$/);
+  if (!c) return [w];
+  const [n, u] = [Number(c[1]), c[2]];
+  const cyr = `${c[1]}${u === "tb" ? "тб" : "гб"}`;
+  return u === "tb" && n < 100 ? [w, cyr, `${n * 1000}gb`, `${n * 1000}гб`, `${n * 1024}gb`, `${n * 1024}гб`] : [w, cyr];
+};
+// «1tb» не должно находиться внутри «11tb»: перед числом не может стоять цифра.
+const has = (t, x) => {
+  for (let i = t.indexOf(x); i >= 0; i = t.indexOf(x, i + 1)) if (!/^\d.*(?:[tg]b|[тг]б)$/.test(x) || !/[\d.]/.test(t[i - 1] ?? "")) return true;
+  return false;
+};
 // Доля слов запроса, найденных в названии: 1 — точное совпадение.
 export const matchShare = (title, q) => {
   const t = title.toLowerCase();
   const tight = t.replace(/\s+/g, ""); // «1 TB» и «1TB» — одно и то же
-  const words = modelTokens(q);
-  return words.length ? words.filter((x) => t.includes(x) || tight.includes(x)).length / words.length : 1;
+  const words = modelTokens(q.replace(/(\d)\s+([tg]b)\b/gi, "$1$2"));
+  return words.length ? words.filter((w) => sameAs(w).some((x) => has(t, x) || has(tight, x))).length / words.length : 1;
 };
 export const matchesModel = (title, q) => matchShare(title, q) === 1;
 

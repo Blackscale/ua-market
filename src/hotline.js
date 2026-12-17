@@ -1,4 +1,3 @@
-import { parse } from "node-html-parser";
 import { getText, SourceError } from "./http.js";
 import { ldJson, num, plain, readNuxt, findKey, inRange } from "./util.js";
 
@@ -11,24 +10,51 @@ const deliveryText = (d) => {
   return pickup ? "доставка платная, есть самовывоз" : "доставка платная";
 };
 
-export async function search({ query, min, max, limit }) {
-  const u = new URL(`${BASE}/ua/sr/`);
-  u.searchParams.set("q", query);
-  const root = parse(await getText(u));
-  const cards = root.querySelectorAll("div.list-item.list-item--column");
-  if (!cards.length && !/результати пошуку/i.test(root.querySelector("title")?.text ?? "")) throw new SourceError("Hotline: формат страницы поиска изменился");
-  const offers = cards.map((c) => {
-    const a = c.querySelector("a.item-title");
-    const href = a?.getAttribute("href");
-    if (!href?.startsWith("/ua/")) return null;
-    const text = plain(c.querySelector("div.list-item__value")?.text).replace(/\s+/g, " ");
-    const m = text.match(/(\d[\d ]*)(?:\s*[–—-]\s*(\d[\d ]*))?\s*₴/);
-    return {
-      source: "Hotline", ref: `hotline:${href}`, title: plain(a.text), price: num(m?.[1]), maxPrice: num(m?.[2]), currency: "UAH",
-      available: !!m, status: m ? null : "нет предложений", shops: num(text.match(/пропозиції\s*\((\d+)\)/)?.[1]) ?? (m ? 1 : 0), url: BASE + href,
-    };
-  }).filter((o) => o && inRange(o.price, min, max));
-  return { total: null, offers: offers.slice(0, limit) };
+// Слова о характеристиках: в названиях на Hotline их обычно нет, и поиск по ним уводит в сторону.
+const SPEC = /^(?:nvme|pcie|pci-e|m\.?2|sata(?:3|iii)?|2230|2242|2260|2280|2\.5|gen\d|x4)$/i;
+const words = (q) => q.trim().split(/\s+/);
+
+// Для SSD у Hotline есть готовые фильтры категории: полнее поиска по словам.
+const SSD = "/ua/computer/diski-ssd/";
+const SIZES = [[3840, 4096, 629475], [1920, 2048, 578289], [960, 1050, 66705], [480, 525, 66703], [240, 280, 30069], [120, 128, 30067]];
+const PCIE = [19934740, 619041, 389297];
+export function ssdPath(query) {
+  const q = query.toLowerCase().replace(/,/g, ".").replace(/(\d)\s+(tb|gb|тб|гб)(?=\s|$)/g, "$1$2");
+  const rest = words(q).filter((w) => !SPEC.test(w) && !/^(?:ssd|диск|накопичувач|накопитель|для|ноутбука|внутрішній|внутренний|\d+(?:\.\d+)?(?:tb|gb|тб|гб))$/.test(w));
+  if (!/(?:^|\s)(?:ssd|nvme)(?:\s|$)/.test(q) || rest.length) return null; // есть марка или модель — обычный поиск точнее
+  const m = q.match(/(?:^|\s)(\d+(?:\.\d+)?)(tb|тб|gb|гб)(?=\s|$)/);
+  if (!m) return null;
+  const gb = Number(m[1]) * (/^[tт]/.test(m[2]) ? 1000 : 1);
+  const size = SIZES.find(([from, to]) => gb >= from && gb <= to)?.[2];
+  if (!size) return null;
+  const m2 = /(?:^|\s)m\.?2(?:\s|$)|22[348]0/.test(q), nvme = /nvme|pci-?e/.test(q), sata = /sata/.test(q);
+  const plug = nvme ? PCIE : m2 && sata ? [74675] : m2 ? [...PCIE, 74675] : sata || /(?:^|\s)2\.5(?:\s|$)/.test(q) ? [9376] : [];
+  const short = { 2230: 375991, 2242: 375992, 2280: 375994 }[q.match(/22(?:30|42|80)/)?.[0]];
+  return `${SSD}${[size, ...plug, short].filter(Boolean).join("-")}/`;
+}
+
+const fromState = (p) => {
+  const spec = (p.techShortSpecificationsList ?? []).map((x) => plain(x.value)).filter(Boolean);
+  const title = plain(`${p.vendor?.title ?? ""} ${p.title}`.trim());
+  return {
+    source: "Hotline", ref: `hotline:/ua${p.url}`, title, about: `${title} ${spec.join(" ")}`,
+    note: spec.find((x) => /^(?:M\.2|SATA|mSATA|USB|U\.\d|Thunderbolt|PCI)/i.test(x)) ?? null,
+    price: num(p.minPrice) || null, maxPrice: num(p.maxPrice) || null, currency: "UAH",
+    available: !!num(p.minPrice), status: num(p.minPrice) ? null : "нет предложений", shops: num(p.offerCount) ?? 0, url: `${BASE}/ua${p.url}`,
+  };
+};
+
+export async function search({ query, min, max, sort, limit }) {
+  const path = ssdPath(query);
+  const u = new URL(path ?? "/ua/sr/", BASE);
+  if (path) { if (sort === "price") u.searchParams.set("sort", "priceUp"); }
+  else u.searchParams.set("q", words(query).filter((w) => !SPEC.test(w)).join(" ") || query);
+  const state = readNuxt(await getText(u))?.state;
+  const list = path ? state?.catalog?.products?.collection : state?.sr?.productsSearch;
+  if (!Array.isArray(list)) throw new SourceError("Hotline: формат страницы поиска изменился");
+  const offers = list.filter((p) => p?.url && p.title).map(fromState).filter((o) => inRange(o.price, min, max));
+  // Условия категории уже проверил сам Hotline.
+  return { total: path ? num(state.catalog.filteredProductsCount) : num(state.sr.countProducts), offers: offers.map((o) => (path ? { ...o, exact: true } : o)).slice(0, limit) };
 }
 
 export async function details(path) {

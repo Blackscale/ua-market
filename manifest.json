@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "ua-market-mcp",
   "display_name": "UA Market: Rozetka, Prom, OLX, Hotline",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Поиск и сравнение цен на Rozetka, Prom, OLX, Hotline, AliExpress, 3Dplast и MonoFilament, отливанты на Кремчике",
   "long_description": "Ищет товары сразу на украинских площадках и AliExpress и показывает цены по магазинам через Hotline. Запросы о филаменте для 3D-печати идут ещё на 3Dplast и MonoFilament, парфюм и отливанты — на Кремчик. Только чтение: ничего не покупает, аккаунты и пароли не нужны. За границей ищет на eBay, если указать бесплатный ключ разработчика.",
   "author": {
