@@ -1,7 +1,13 @@
-import { getJson, SourceError } from "./http.js";
+import { getJson, limitHost, SourceError } from "./http.js";
 import { plain, num, inRange } from "./util.js";
 
-const API = "https://www.olx.ua/api/v1/offers/";
+export const HOST = "www.olx.ua";
+const API = `https://${HOST}/api/v1/offers/`;
+// По наблюдениям автора olx-ua-mcp (декабрь 2026), 15–20 частых запросов за 30 минут
+// дают блок IP примерно на 30 минут. Держимся с запасом ниже: не больше 12 за 30 минут,
+// 3–4 с между запросами, ответы помним 10 минут, после отказа молчим 35 минут.
+export const LIMITS = { gap: 3000, jitter: 1000, ttl: 10 * 60_000, max: 12, windowMs: 30 * 60_000, cooldownMs: 35 * 60_000, name: "OLX" };
+limitHost(HOST, LIMITS);
 const param = (i, key) => (i.params ?? []).find((p) => p.key === key)?.value;
 const label = (v) => (v && typeof v === "object" ? v.label ?? v.value ?? v.key : v);
 
@@ -18,12 +24,14 @@ const toOffer = (i) => {
   };
 };
 
-export async function search({ query, min, max, condition, limit }) {
+// newest — сначала свежие: так новое объявление не потеряется за первыми 40.
+export async function search({ query, min, max, condition, limit, newest }) {
   const u = new URL(API);
   const set = (k, v) => v != null && u.searchParams.set(k, String(v));
   set("query", query); set("offset", 0); set("limit", 40);
   set("filter_float_price:from", min); set("filter_float_price:to", max);
   set("filter_enum_state", condition);
+  if (newest) set("sort_by", "created_time:desc");
   const d = await getJson(u);
   if (!Array.isArray(d.data)) throw new SourceError("OLX: формат ответа изменился");
   const seen = new Set();

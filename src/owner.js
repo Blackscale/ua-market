@@ -1,9 +1,14 @@
 // Папка для входов: создаём с правами администратора и сразу от них отказываемся.
 import { chmodSync, chownSync, existsSync, mkdirSync, statSync } from "node:fs";
 
-export function dropRoot(DATA) {
+// extra — ещё папки, куда приложению нужно писать после отказа от root.
+export function dropRoot(DATA, extra = []) {
   const dir = `${DATA}/auth`;
   mkdirSync(dir, { recursive: true, mode: 0o700 });
+  for (const d of extra) {
+    mkdirSync(d, { recursive: true, mode: 0o700 });
+    if (process.getuid?.() === 0) chownSync(d, 1000, 1000);
+  }
   // Настройки прочитаны, права администратора больше не нужны.
   if (process.getuid?.() === 0) {
     chownSync(dir, 1000, 1000);

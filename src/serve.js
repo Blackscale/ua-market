@@ -9,7 +9,8 @@ try {
   const { origin, password } = checkOptions(o);
   if (o.ebay_client_id) process.env.EBAY_CLIENT_ID = o.ebay_client_id;
   if (o.ebay_client_secret) process.env.EBAY_CLIENT_SECRET = o.ebay_client_secret;
-  const file = dropRoot(DATA);
+  process.env.UA_MARKET_STATE = `${DATA}/state`; // сохранённые поиски OLX
+  const file = dropRoot(DATA, [process.env.UA_MARKET_STATE]);
   createApp({ origin, password, file }).listen(PORT, () => console.error(`UA Market работает. Адрес для Claude: ${origin}/mcp`));
 } catch (e) {
   console.error(`Не запустился: ${e.message}`);

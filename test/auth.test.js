@@ -85,7 +85,7 @@ test("полный вход, вызов инструментов, обновле
   assert.equal((await exchange(client_id, code)).status, 400, "код одноразовый");
   const r = await call(t.access_token);
   assert.equal(r.status, 200);
-  assert.deepEqual((await r.json()).result.tools.map((x) => x.name).sort(), ["abroad_cost", "get_product", "perfume_prices", "search_abroad", "search_perfumes", "search_products"]);
+  assert.deepEqual((await r.json()).result.tools.map((x) => x.name).sort(), ["abroad_cost", "get_product", "olx_watch_add", "olx_watch_check", "olx_watch_list", "olx_watch_remove", "perfume_prices", "search_abroad", "search_perfumes", "search_products"]);
   assert.equal((await fetch(`${base}/mcp`, { headers: { Authorization: `Bearer ${t.access_token}` } })).status, 405);
   assert.equal((await call(t.refresh_token)).status, 401);
   const t2 = await (await refresh(client_id, t.refresh_token)).json();

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "ua-market-mcp",
   "display_name": "UA Market: Rozetka, Prom, OLX, Hotline",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Поиск и сравнение цен на Rozetka, Prom, OLX, Hotline, AliExpress, 3Dplast, MonoFilament, SUNLU3D и Filament24, отливанты на Кремчике",
   "long_description": "Ищет товары сразу на украинских площадках и AliExpress и показывает цены по магазинам через Hotline. Запросы о филаменте для 3D-печати идут ещё на 3Dplast, MonoFilament, SUNLU3D и Filament24, парфюм и отливанты — на Кремчик. Только чтение: ничего не покупает, аккаунты и пароли не нужны. За границей ищет на eBay, если указать бесплатный ключ разработчика.",
   "author": {
@@ -44,6 +44,22 @@
     {
       "name": "search_abroad",
       "description": "Поиск на eBay в США, Европе и Канаде с ценой в гривнах (нужен бесплатный ключ eBay)"
+    },
+    {
+      "name": "olx_watch_add",
+      "description": "Сохранить поиск на OLX, чтобы следить за новыми объявлениями по нужной цене"
+    },
+    {
+      "name": "olx_watch_check",
+      "description": "Проверить сохранённые поиски OLX: только новые и подешевевшие объявления"
+    },
+    {
+      "name": "olx_watch_list",
+      "description": "Список сохранённых поисков OLX"
+    },
+    {
+      "name": "olx_watch_remove",
+      "description": "Удалить сохранённый поиск OLX"
     },
     {
       "name": "abroad_cost",

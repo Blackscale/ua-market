@@ -17,9 +17,9 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
   }
   return to;
 };
@@ -168,15 +168,15 @@ var require_code = __commonJS({
       return JSON.stringify(x).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     }
     exports2.safeStringify = safeStringify;
-    function getProperty(key) {
-      return typeof key == "string" && exports2.IDENTIFIER.test(key) ? new _Code(`.${key}`) : _`[${key}]`;
+    function getProperty(key2) {
+      return typeof key2 == "string" && exports2.IDENTIFIER.test(key2) ? new _Code(`.${key2}`) : _`[${key2}]`;
     }
     exports2.getProperty = getProperty;
-    function getEsmExportName(key) {
-      if (typeof key == "string" && exports2.IDENTIFIER.test(key)) {
-        return new _Code(`${key}`);
+    function getEsmExportName(key2) {
+      if (typeof key2 == "string" && exports2.IDENTIFIER.test(key2)) {
+        return new _Code(`${key2}`);
       }
-      throw new Error(`CodeGen: invalid export name: ${key}, use explicit $id name mapping`);
+      throw new Error(`CodeGen: invalid export name: ${key2}, use explicit $id name mapping`);
     }
     exports2.getEsmExportName = getEsmExportName;
     function regexpCode(rx) {
@@ -245,13 +245,13 @@ var require_scope = __commonJS({
       }
     };
     exports2.ValueScopeName = ValueScopeName;
-    var line4 = (0, code_1._)`\n`;
+    var line5 = (0, code_1._)`\n`;
     var ValueScope = class extends Scope3 {
       constructor(opts) {
         super(opts);
         this._values = {};
         this._scope = opts.scope;
-        this.opts = { ...opts, _n: opts.lines ? line4 : code_1.nil };
+        this.opts = { ...opts, _n: opts.lines ? line5 : code_1.nil };
       }
       get() {
         return this._scope;
@@ -803,11 +803,11 @@ var require_codegen = __commonJS({
       // returns code for object literal for the passed argument list of key-value pairs
       object(...keyValues) {
         const code = ["{"];
-        for (const [key, value] of keyValues) {
+        for (const [key2, value] of keyValues) {
           if (code.length > 1)
             code.push(",");
-          code.push(key);
-          if (key !== value || this.opts.es5) {
+          code.push(key2);
+          if (key2 !== value || this.opts.es5) {
             code.push(":");
             (0, code_1.addCodeArg)(code, value);
           }
@@ -1082,17 +1082,17 @@ var require_util = __commonJS({
       if (typeof schema === "boolean")
         return;
       const rules = self.RULES.keywords;
-      for (const key in schema) {
-        if (!rules[key])
-          checkStrictMode(it, `unknown keyword: "${key}"`);
+      for (const key2 in schema) {
+        if (!rules[key2])
+          checkStrictMode(it, `unknown keyword: "${key2}"`);
       }
     }
     exports2.checkUnknownRules = checkUnknownRules;
     function schemaHasRules(schema, rules) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key in schema)
-        if (rules[key])
+      for (const key2 in schema)
+        if (rules[key2])
           return true;
       return false;
     }
@@ -1100,8 +1100,8 @@ var require_util = __commonJS({
     function schemaHasRulesButRef(schema, RULES) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key in schema)
-        if (key !== "$ref" && RULES.all[key])
+      for (const key2 in schema)
+        if (key2 !== "$ref" && RULES.all[key2])
           return true;
       return false;
     }
@@ -1679,8 +1679,8 @@ var require_defaults = __commonJS({
     function assignDefaults(it, ty) {
       const { properties, items } = it.schema;
       if (ty === "object" && properties) {
-        for (const key in properties) {
-          assignDefault(it, key, properties[key].default);
+        for (const key2 in properties) {
+          assignDefault(it, key2, properties[key2].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
         items.forEach((sch, i2) => assignDefault(it, i2, sch.default));
@@ -2064,8 +2064,8 @@ var require_fast_deep_equal = __commonJS({
         for (i2 = length; i2-- !== 0; )
           if (!Object.prototype.hasOwnProperty.call(b, keys[i2])) return false;
         for (i2 = length; i2-- !== 0; ) {
-          var key = keys[i2];
-          if (!equal(a[key], b[key])) return false;
+          var key2 = keys[i2];
+          if (!equal(a[key2], b[key2])) return false;
         }
         return true;
       }
@@ -2137,20 +2137,20 @@ var require_json_schema_traverse = __commonJS({
     function _traverse(opts, pre, post, schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex) {
       if (schema && typeof schema == "object" && !Array.isArray(schema)) {
         pre(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
-        for (var key in schema) {
-          var sch = schema[key];
+        for (var key2 in schema) {
+          var sch = schema[key2];
           if (Array.isArray(sch)) {
-            if (key in traverse.arrayKeywords) {
+            if (key2 in traverse.arrayKeywords) {
               for (var i2 = 0; i2 < sch.length; i2++)
-                _traverse(opts, pre, post, sch[i2], jsonPtr + "/" + key + "/" + i2, rootSchema, jsonPtr, key, schema, i2);
+                _traverse(opts, pre, post, sch[i2], jsonPtr + "/" + key2 + "/" + i2, rootSchema, jsonPtr, key2, schema, i2);
             }
-          } else if (key in traverse.propsKeywords) {
+          } else if (key2 in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
               for (var prop in sch)
-                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key, schema, prop);
+                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key2 + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key2, schema, prop);
             }
-          } else if (key in traverse.keywords || opts.allKeys && !(key in traverse.skipKeywords)) {
-            _traverse(opts, pre, post, sch, jsonPtr + "/" + key, rootSchema, jsonPtr, key, schema);
+          } else if (key2 in traverse.keywords || opts.allKeys && !(key2 in traverse.skipKeywords)) {
+            _traverse(opts, pre, post, sch, jsonPtr + "/" + key2, rootSchema, jsonPtr, key2, schema);
           }
         }
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
@@ -2207,10 +2207,10 @@ var require_resolve = __commonJS({
       "$dynamicAnchor"
     ]);
     function hasRef(schema) {
-      for (const key in schema) {
-        if (REF_KEYWORDS.has(key))
+      for (const key2 in schema) {
+        if (REF_KEYWORDS.has(key2))
           return true;
-        const sch = schema[key];
+        const sch = schema[key2];
         if (Array.isArray(sch) && sch.some(hasRef))
           return true;
         if (typeof sch == "object" && hasRef(sch))
@@ -2220,14 +2220,14 @@ var require_resolve = __commonJS({
     }
     function countKeys(schema) {
       let count = 0;
-      for (const key in schema) {
-        if (key === "$ref")
+      for (const key2 in schema) {
+        if (key2 === "$ref")
           return Infinity;
         count++;
-        if (SIMPLE_INLINED.has(key))
+        if (SIMPLE_INLINED.has(key2))
           continue;
-        if (typeof schema[key] == "object") {
-          (0, util_1.eachItem)(schema[key], (sch) => count += countKeys(sch));
+        if (typeof schema[key2] == "object") {
+          (0, util_1.eachItem)(schema[key2], (sch) => count += countKeys(sch));
         }
         if (count === Infinity)
           return Infinity;
@@ -2416,8 +2416,8 @@ var require_validate = __commonJS({
     function schemaCxtHasRules({ schema, self }) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key in schema)
-        if (self.RULES.all[key])
+      for (const key2 in schema)
+        if (self.RULES.all[key2])
           return true;
       return false;
     }
@@ -4512,7 +4512,7 @@ var require_core = __commonJS({
         }
       }
       // Adds schema to the instance
-      addSchema(schema, key, _meta, _validateSchema = this.opts.validateSchema) {
+      addSchema(schema, key2, _meta, _validateSchema = this.opts.validateSchema) {
         if (Array.isArray(schema)) {
           for (const sch of schema)
             this.addSchema(sch, void 0, _meta, _validateSchema);
@@ -4526,15 +4526,15 @@ var require_core = __commonJS({
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key = (0, resolve_1.normalizeId)(key || id);
-        this._checkUnique(key);
-        this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
+        key2 = (0, resolve_1.normalizeId)(key2 || id);
+        this._checkUnique(key2);
+        this.schemas[key2] = this._addSchema(schema, _meta, key2, _validateSchema, true);
         return this;
       }
       // Add schema that will be used to validate other schemas
       // options in META_IGNORE_OPTIONS are alway set to false
-      addMetaSchema(schema, key, _validateSchema = this.opts.validateSchema) {
-        this.addSchema(schema, key, true, _validateSchema);
+      addMetaSchema(schema, key2, _validateSchema = this.opts.validateSchema) {
+        this.addSchema(schema, key2, true, _validateSchema);
         return this;
       }
       //  Validate schema against its meta-schema
@@ -4690,14 +4690,14 @@ var require_core = __commonJS({
           let keywords2 = metaSchema;
           for (const seg of segments)
             keywords2 = keywords2[seg];
-          for (const key in rules) {
-            const rule = rules[key];
+          for (const key2 in rules) {
+            const rule = rules[key2];
             if (typeof rule != "object")
               continue;
             const { $data } = rule.definition;
-            const schema = keywords2[key];
+            const schema = keywords2[key2];
             if ($data && schema)
-              keywords2[key] = schemaOrData(schema);
+              keywords2[key2] = schemaOrData(schema);
           }
         }
         return metaSchema;
@@ -4770,10 +4770,10 @@ var require_core = __commonJS({
     Ajv2.MissingRefError = ref_error_1.default;
     exports2.default = Ajv2;
     function checkOptions(checkOpts, options, msg, log = "error") {
-      for (const key in checkOpts) {
-        const opt = key;
+      for (const key2 in checkOpts) {
+        const opt = key2;
         if (opt in options)
-          this.logger[log](`${msg}: option ${key}. ${checkOpts[opt]}`);
+          this.logger[log](`${msg}: option ${key2}. ${checkOpts[opt]}`);
       }
     }
     function getSchEnv(keyRef) {
@@ -4787,8 +4787,8 @@ var require_core = __commonJS({
       if (Array.isArray(optsSchemas))
         this.addSchema(optsSchemas);
       else
-        for (const key in optsSchemas)
-          this.addSchema(optsSchemas[key], key);
+        for (const key2 in optsSchemas)
+          this.addSchema(optsSchemas[key2], key2);
     }
     function addInitialFormats() {
       for (const name in this.opts.formats) {
@@ -5836,11 +5836,11 @@ var require_dependencies = __commonJS({
     function splitDependencies({ schema }) {
       const propertyDeps = {};
       const schemaDeps = {};
-      for (const key in schema) {
-        if (key === "__proto__")
+      for (const key2 in schema) {
+        if (key2 === "__proto__")
           continue;
-        const deps = Array.isArray(schema[key]) ? propertyDeps : schemaDeps;
-        deps[key] = schema[key];
+        const deps = Array.isArray(schema[key2]) ? propertyDeps : schemaDeps;
+        deps[key2] = schema[key2];
       }
       return [propertyDeps, schemaDeps];
     }
@@ -5917,13 +5917,13 @@ var require_propertyNames = __commonJS({
         if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         const valid2 = gen.name("valid");
-        gen.forIn("key", data2, (key) => {
-          cxt.setParams({ propertyName: key });
+        gen.forIn("key", data2, (key2) => {
+          cxt.setParams({ propertyName: key2 });
           cxt.subschema({
             keyword: "propertyNames",
-            data: key,
+            data: key2,
             dataTypes: ["string"],
-            propertyName: key,
+            propertyName: key2,
             compositeRule: true
           }, valid2);
           gen.if((0, codegen_1.not)(valid2), () => {
@@ -5972,38 +5972,38 @@ var require_additionalProperties = __commonJS({
         checkAdditionalProperties();
         cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
         function checkAdditionalProperties() {
-          gen.forIn("key", data2, (key) => {
+          gen.forIn("key", data2, (key2) => {
             if (!props.length && !patProps.length)
-              additionalPropertyCode(key);
+              additionalPropertyCode(key2);
             else
-              gen.if(isAdditional(key), () => additionalPropertyCode(key));
+              gen.if(isAdditional(key2), () => additionalPropertyCode(key2));
           });
         }
-        function isAdditional(key) {
+        function isAdditional(key2) {
           let definedProp;
           if (props.length > 8) {
             const propsSchema = (0, util_1.schemaRefOrVal)(it, parentSchema.properties, "properties");
-            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key);
+            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key2);
           } else if (props.length) {
-            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key} === ${p}`));
+            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key2} === ${p}`));
           } else {
             definedProp = codegen_1.nil;
           }
           if (patProps.length) {
-            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key})`));
+            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key2})`));
           }
           return (0, codegen_1.not)(definedProp);
         }
-        function deleteAdditional(key) {
-          gen.code((0, codegen_1._)`delete ${data2}[${key}]`);
+        function deleteAdditional(key2) {
+          gen.code((0, codegen_1._)`delete ${data2}[${key2}]`);
         }
-        function additionalPropertyCode(key) {
+        function additionalPropertyCode(key2) {
           if (opts.removeAdditional === "all" || opts.removeAdditional && schema === false) {
-            deleteAdditional(key);
+            deleteAdditional(key2);
             return;
           }
           if (schema === false) {
-            cxt.setParams({ additionalProperty: key });
+            cxt.setParams({ additionalProperty: key2 });
             cxt.error();
             if (!allErrors)
               gen.break();
@@ -6012,22 +6012,22 @@ var require_additionalProperties = __commonJS({
           if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
             const valid2 = gen.name("valid");
             if (opts.removeAdditional === "failing") {
-              applyAdditionalSchema(key, valid2, false);
+              applyAdditionalSchema(key2, valid2, false);
               gen.if((0, codegen_1.not)(valid2), () => {
                 cxt.reset();
-                deleteAdditional(key);
+                deleteAdditional(key2);
               });
             } else {
-              applyAdditionalSchema(key, valid2);
+              applyAdditionalSchema(key2, valid2);
               if (!allErrors)
                 gen.if((0, codegen_1.not)(valid2), () => gen.break());
             }
           }
         }
-        function applyAdditionalSchema(key, valid2, errors) {
+        function applyAdditionalSchema(key2, valid2, errors) {
           const subschema = {
             keyword: "additionalProperties",
-            dataProp: key,
+            dataProp: key2,
             dataPropType: util_1.Type.Str
           };
           if (errors === false) {
@@ -6152,19 +6152,19 @@ var require_patternProperties = __commonJS({
           }
         }
         function validateProperties(pat) {
-          gen.forIn("key", data2, (key) => {
-            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key})`, () => {
+          gen.forIn("key", data2, (key2) => {
+            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key2})`, () => {
               const alwaysValid = alwaysValidPatterns.includes(pat);
               if (!alwaysValid) {
                 cxt.subschema({
                   keyword: "patternProperties",
                   schemaProp: pat,
-                  dataProp: key,
+                  dataProp: key2,
                   dataPropType: util_2.Type.Str
                 }, valid2);
               }
               if (it.opts.unevaluated && props !== true) {
-                gen.assign((0, codegen_1._)`${props}[${key}]`, true);
+                gen.assign((0, codegen_1._)`${props}[${key2}]`, true);
               } else if (!alwaysValid && !it.allErrors) {
                 gen.if((0, codegen_1.not)(valid2), () => gen.break());
               }
@@ -7424,19 +7424,19 @@ function floatSafeRemainder(val, step) {
   const stepInt = Number.parseInt(step.toFixed(decCount).replace(".", ""));
   return valInt % stepInt / 10 ** decCount;
 }
-function defineLazy(object3, key, getter) {
+function defineLazy(object3, key2, getter) {
   const set = false;
-  Object.defineProperty(object3, key, {
+  Object.defineProperty(object3, key2, {
     get() {
       if (!set) {
         const value = getter();
-        object3[key] = value;
+        object3[key2] = value;
         return value;
       }
       throw new Error("cached value already set");
     },
     set(v) {
-      Object.defineProperty(object3, key, {
+      Object.defineProperty(object3, key2, {
         value: v
         // configurable: true,
       });
@@ -7455,11 +7455,11 @@ function assignProp(target, prop, value) {
 function getElementAtPath(obj, path) {
   if (!path)
     return obj;
-  return path.reduce((acc, key) => acc?.[key], obj);
+  return path.reduce((acc, key2) => acc?.[key2], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
-  const promises = keys.map((key) => promisesObj[key]);
+  const promises = keys.map((key2) => promisesObj[key2]);
   return Promise.all(promises).then((results) => {
     const resolvedObj = {};
     for (let i2 = 0; i2 < keys.length; i2++) {
@@ -7512,8 +7512,8 @@ function isPlainObject(o) {
 }
 function numKeys(data2) {
   let keyCount = 0;
-  for (const key in data2) {
-    if (Object.prototype.hasOwnProperty.call(data2, key)) {
+  for (const key2 in data2) {
+    if (Object.prototype.hasOwnProperty.call(data2, key2)) {
       keyCount++;
     }
   }
@@ -7649,13 +7649,13 @@ var BIGINT_FORMAT_RANGES = {
 function pick(schema, mask) {
   const newShape = {};
   const currDef = schema._zod.def;
-  for (const key in mask) {
-    if (!(key in currDef.shape)) {
-      throw new Error(`Unrecognized key: "${key}"`);
+  for (const key2 in mask) {
+    if (!(key2 in currDef.shape)) {
+      throw new Error(`Unrecognized key: "${key2}"`);
     }
-    if (!mask[key])
+    if (!mask[key2])
       continue;
-    newShape[key] = currDef.shape[key];
+    newShape[key2] = currDef.shape[key2];
   }
   return clone(schema, {
     ...schema._zod.def,
@@ -7666,13 +7666,13 @@ function pick(schema, mask) {
 function omit(schema, mask) {
   const newShape = { ...schema._zod.def.shape };
   const currDef = schema._zod.def;
-  for (const key in mask) {
-    if (!(key in currDef.shape)) {
-      throw new Error(`Unrecognized key: "${key}"`);
+  for (const key2 in mask) {
+    if (!(key2 in currDef.shape)) {
+      throw new Error(`Unrecognized key: "${key2}"`);
     }
-    if (!mask[key])
+    if (!mask[key2])
       continue;
-    delete newShape[key];
+    delete newShape[key2];
   }
   return clone(schema, {
     ...schema._zod.def,
@@ -7713,23 +7713,23 @@ function partial(Class2, schema, mask) {
   const oldShape = schema._zod.def.shape;
   const shape = { ...oldShape };
   if (mask) {
-    for (const key in mask) {
-      if (!(key in oldShape)) {
-        throw new Error(`Unrecognized key: "${key}"`);
+    for (const key2 in mask) {
+      if (!(key2 in oldShape)) {
+        throw new Error(`Unrecognized key: "${key2}"`);
       }
-      if (!mask[key])
+      if (!mask[key2])
         continue;
-      shape[key] = Class2 ? new Class2({
+      shape[key2] = Class2 ? new Class2({
         type: "optional",
-        innerType: oldShape[key]
-      }) : oldShape[key];
+        innerType: oldShape[key2]
+      }) : oldShape[key2];
     }
   } else {
-    for (const key in oldShape) {
-      shape[key] = Class2 ? new Class2({
+    for (const key2 in oldShape) {
+      shape[key2] = Class2 ? new Class2({
         type: "optional",
-        innerType: oldShape[key]
-      }) : oldShape[key];
+        innerType: oldShape[key2]
+      }) : oldShape[key2];
     }
   }
   return clone(schema, {
@@ -7742,22 +7742,22 @@ function required(Class2, schema, mask) {
   const oldShape = schema._zod.def.shape;
   const shape = { ...oldShape };
   if (mask) {
-    for (const key in mask) {
-      if (!(key in shape)) {
-        throw new Error(`Unrecognized key: "${key}"`);
+    for (const key2 in mask) {
+      if (!(key2 in shape)) {
+        throw new Error(`Unrecognized key: "${key2}"`);
       }
-      if (!mask[key])
+      if (!mask[key2])
         continue;
-      shape[key] = new Class2({
+      shape[key2] = new Class2({
         type: "nonoptional",
-        innerType: oldShape[key]
+        innerType: oldShape[key2]
       });
     }
   } else {
-    for (const key in oldShape) {
-      shape[key] = new Class2({
+    for (const key2 in oldShape) {
+      shape[key2] = new Class2({
         type: "nonoptional",
-        innerType: oldShape[key]
+        innerType: oldShape[key2]
       });
     }
   }
@@ -8430,8 +8430,8 @@ var Doc = class {
     const lines = content.split("\n").filter((x) => x);
     const minIndent = Math.min(...lines.map((x) => x.length - x.trimStart().length));
     const dedented = lines.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
-    for (const line4 of dedented) {
-      this.content.push(line4);
+    for (const line5 of dedented) {
+      this.content.push(line5);
     }
   }
   compile() {
@@ -8955,28 +8955,28 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
     return payload;
   };
 });
-function handleObjectResult(result, final, key) {
+function handleObjectResult(result, final, key2) {
   if (result.issues.length) {
-    final.issues.push(...prefixIssues(key, result.issues));
+    final.issues.push(...prefixIssues(key2, result.issues));
   }
-  final.value[key] = result.value;
+  final.value[key2] = result.value;
 }
-function handleOptionalObjectResult(result, final, key, input) {
+function handleOptionalObjectResult(result, final, key2, input) {
   if (result.issues.length) {
-    if (input[key] === void 0) {
-      if (key in input) {
-        final.value[key] = void 0;
+    if (input[key2] === void 0) {
+      if (key2 in input) {
+        final.value[key2] = void 0;
       } else {
-        final.value[key] = result.value;
+        final.value[key2] = result.value;
       }
     } else {
-      final.issues.push(...prefixIssues(key, result.issues));
+      final.issues.push(...prefixIssues(key2, result.issues));
     }
   } else if (result.value === void 0) {
-    if (key in input)
-      final.value[key] = void 0;
+    if (key2 in input)
+      final.value[key2] = void 0;
   } else {
-    final.value[key] = result.value;
+    final.value[key2] = result.value;
   }
 }
 var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
@@ -9000,12 +9000,12 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   defineLazy(inst._zod, "propValues", () => {
     const shape = def.shape;
     const propValues = {};
-    for (const key in shape) {
-      const field = shape[key]._zod;
+    for (const key2 in shape) {
+      const field = shape[key2]._zod;
       if (field.values) {
-        propValues[key] ?? (propValues[key] = /* @__PURE__ */ new Set());
+        propValues[key2] ?? (propValues[key2] = /* @__PURE__ */ new Set());
         for (const v of field.values)
-          propValues[key].add(v);
+          propValues[key2].add(v);
       }
     }
     return propValues;
@@ -9013,22 +9013,22 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   const generateFastpass = (shape) => {
     const doc = new Doc(["shape", "payload", "ctx"]);
     const normalized = _normalized.value;
-    const parseStr = (key) => {
-      const k = esc(key);
+    const parseStr = (key2) => {
+      const k = esc(key2);
       return `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`;
     };
     doc.write(`const input = payload.value;`);
     const ids = /* @__PURE__ */ Object.create(null);
     let counter = 0;
-    for (const key of normalized.keys) {
-      ids[key] = `key_${counter++}`;
+    for (const key2 of normalized.keys) {
+      ids[key2] = `key_${counter++}`;
     }
     doc.write(`const newResult = {}`);
-    for (const key of normalized.keys) {
-      if (normalized.optionalKeys.has(key)) {
-        const id = ids[key];
-        doc.write(`const ${id} = ${parseStr(key)};`);
-        const k = esc(key);
+    for (const key2 of normalized.keys) {
+      if (normalized.optionalKeys.has(key2)) {
+        const id = ids[key2];
+        doc.write(`const ${id} = ${parseStr(key2)};`);
+        const k = esc(key2);
         doc.write(`
         if (${id}.issues.length) {
           if (input[${k}] === undefined) {
@@ -9050,14 +9050,14 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
         }
         `);
       } else {
-        const id = ids[key];
-        doc.write(`const ${id} = ${parseStr(key)};`);
+        const id = ids[key2];
+        doc.write(`const ${id} = ${parseStr(key2)};`);
         doc.write(`
           if (${id}.issues.length) payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
             ...iss,
-            path: iss.path ? [${esc(key)}, ...iss.path] : [${esc(key)}]
+            path: iss.path ? [${esc(key2)}, ...iss.path] : [${esc(key2)}]
           })));`);
-        doc.write(`newResult[${esc(key)}] = ${id}.value`);
+        doc.write(`newResult[${esc(key2)}] = ${id}.value`);
       }
     }
     doc.write(`payload.value = newResult;`);
@@ -9092,16 +9092,16 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     } else {
       payload.value = {};
       const shape = value.shape;
-      for (const key of value.keys) {
-        const el = shape[key];
-        const r = el._zod.run({ value: input[key], issues: [] }, ctx);
+      for (const key2 of value.keys) {
+        const el = shape[key2];
+        const r = el._zod.run({ value: input[key2], issues: [] }, ctx);
         const isOptional = el._zod.optin === "optional" && el._zod.optout === "optional";
         if (r instanceof Promise) {
-          proms.push(r.then((r2) => isOptional ? handleOptionalObjectResult(r2, payload, key, input) : handleObjectResult(r2, payload, key)));
+          proms.push(r.then((r2) => isOptional ? handleOptionalObjectResult(r2, payload, key2, input) : handleObjectResult(r2, payload, key2)));
         } else if (isOptional) {
-          handleOptionalObjectResult(r, payload, key, input);
+          handleOptionalObjectResult(r, payload, key2, input);
         } else {
-          handleObjectResult(r, payload, key);
+          handleObjectResult(r, payload, key2);
         }
       }
     }
@@ -9112,18 +9112,18 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     const keySet = value.keySet;
     const _catchall = catchall._zod;
     const t = _catchall.def.type;
-    for (const key of Object.keys(input)) {
-      if (keySet.has(key))
+    for (const key2 of Object.keys(input)) {
+      if (keySet.has(key2))
         continue;
       if (t === "never") {
-        unrecognized.push(key);
+        unrecognized.push(key2);
         continue;
       }
-      const r = _catchall.run({ value: input[key], issues: [] }, ctx);
+      const r = _catchall.run({ value: input[key2], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((r2) => handleObjectResult(r2, payload, key)));
+        proms.push(r.then((r2) => handleObjectResult(r2, payload, key2)));
       } else {
-        handleObjectResult(r, payload, key);
+        handleObjectResult(r, payload, key2);
       }
     }
     if (unrecognized.length) {
@@ -9285,17 +9285,17 @@ function mergeValues(a, b) {
   }
   if (isPlainObject(a) && isPlainObject(b)) {
     const bKeys = Object.keys(b);
-    const sharedKeys = Object.keys(a).filter((key) => bKeys.indexOf(key) !== -1);
+    const sharedKeys = Object.keys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
     const newObj = { ...a, ...b };
-    for (const key of sharedKeys) {
-      const sharedValue = mergeValues(a[key], b[key]);
+    for (const key2 of sharedKeys) {
+      const sharedValue = mergeValues(a[key2], b[key2]);
       if (!sharedValue.valid) {
         return {
           valid: false,
-          mergeErrorPath: [key, ...sharedValue.mergeErrorPath]
+          mergeErrorPath: [key2, ...sharedValue.mergeErrorPath]
         };
       }
-      newObj[key] = sharedValue.data;
+      newObj[key2] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   }
@@ -9353,29 +9353,29 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     if (def.keyType._zod.values) {
       const values = def.keyType._zod.values;
       payload.value = {};
-      for (const key of values) {
-        if (typeof key === "string" || typeof key === "number" || typeof key === "symbol") {
-          const result = def.valueType._zod.run({ value: input[key], issues: [] }, ctx);
+      for (const key2 of values) {
+        if (typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol") {
+          const result = def.valueType._zod.run({ value: input[key2], issues: [] }, ctx);
           if (result instanceof Promise) {
             proms.push(result.then((result2) => {
               if (result2.issues.length) {
-                payload.issues.push(...prefixIssues(key, result2.issues));
+                payload.issues.push(...prefixIssues(key2, result2.issues));
               }
-              payload.value[key] = result2.value;
+              payload.value[key2] = result2.value;
             }));
           } else {
             if (result.issues.length) {
-              payload.issues.push(...prefixIssues(key, result.issues));
+              payload.issues.push(...prefixIssues(key2, result.issues));
             }
-            payload.value[key] = result.value;
+            payload.value[key2] = result.value;
           }
         }
       }
       let unrecognized;
-      for (const key in input) {
-        if (!values.has(key)) {
+      for (const key2 in input) {
+        if (!values.has(key2)) {
           unrecognized = unrecognized ?? [];
-          unrecognized.push(key);
+          unrecognized.push(key2);
         }
       }
       if (unrecognized && unrecognized.length > 0) {
@@ -9388,10 +9388,10 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
       }
     } else {
       payload.value = {};
-      for (const key of Reflect.ownKeys(input)) {
-        if (key === "__proto__")
+      for (const key2 of Reflect.ownKeys(input)) {
+        if (key2 === "__proto__")
           continue;
-        const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+        const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
         if (keyResult instanceof Promise) {
           throw new Error("Async schemas not supported in object keys currently");
         }
@@ -9400,24 +9400,24 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
             origin: "record",
             code: "invalid_key",
             issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config())),
-            input: key,
-            path: [key],
+            input: key2,
+            path: [key2],
             inst
           });
           payload.value[keyResult.value] = keyResult.value;
           continue;
         }
-        const result = def.valueType._zod.run({ value: input[key], issues: [] }, ctx);
+        const result = def.valueType._zod.run({ value: input[key2], issues: [] }, ctx);
         if (result instanceof Promise) {
           proms.push(result.then((result2) => {
             if (result2.issues.length) {
-              payload.issues.push(...prefixIssues(key, result2.issues));
+              payload.issues.push(...prefixIssues(key2, result2.issues));
             }
             payload.value[keyResult.value] = result2.value;
           }));
         } else {
           if (result.issues.length) {
-            payload.issues.push(...prefixIssues(key, result.issues));
+            payload.issues.push(...prefixIssues(key2, result.issues));
           }
           payload.value[keyResult.value] = result.value;
         }
@@ -10472,15 +10472,15 @@ var JSONSchemaGenerator = class {
             json.type = "object";
             json.properties = {};
             const shape = def.shape;
-            for (const key in shape) {
-              json.properties[key] = this.process(shape[key], {
+            for (const key2 in shape) {
+              json.properties[key2] = this.process(shape[key2], {
                 ...params,
-                path: [...params.path, "properties", key]
+                path: [...params.path, "properties", key2]
               });
             }
             const allKeys = new Set(Object.keys(shape));
-            const requiredKeys = new Set([...allKeys].filter((key) => {
-              const v = def.shape[key]._zod;
+            const requiredKeys = new Set([...allKeys].filter((key2) => {
+              const v = def.shape[key2]._zod;
               if (this.io === "input") {
                 return v.optin === void 0;
               } else {
@@ -10814,8 +10814,8 @@ var JSONSchemaGenerator = class {
       if (defId)
         seen.defId = defId;
       const schema2 = seen.schema;
-      for (const key in schema2) {
-        delete schema2[key];
+      for (const key2 in schema2) {
+        delete schema2[key2];
       }
       schema2.$ref = ref2;
     };
@@ -10942,8 +10942,8 @@ function toJSONSchema(input, _params) {
       defs
     };
     for (const entry of input._idmap.entries()) {
-      const [key, schema] = entry;
-      schemas[key] = gen2.emit(schema, {
+      const [key2, schema] = entry;
+      schemas[key2] = gen2.emit(schema, {
         ..._params,
         external
       });
@@ -10990,8 +10990,8 @@ function isTransforming(_schema, _ctx) {
       return isTransforming(def.element, ctx);
     }
     case "object": {
-      for (const key in def.shape) {
-        if (isTransforming(def.shape[key], ctx))
+      for (const key2 in def.shape) {
+        if (isTransforming(def.shape[key2], ctx))
           return true;
       }
       return false;
@@ -13308,16 +13308,16 @@ var ReadBuffer = class {
     if (index === -1) {
       return null;
     }
-    const line4 = this._buffer.toString("utf8", 0, index).replace(/\r$/, "");
+    const line5 = this._buffer.toString("utf8", 0, index).replace(/\r$/, "");
     this._buffer = this._buffer.subarray(index + 1);
-    return deserializeMessage(line4);
+    return deserializeMessage(line5);
   }
   clear() {
     this._buffer = void 0;
   }
 };
-function deserializeMessage(line4) {
-  return JSONRPCMessageSchema.parse(JSON.parse(line4));
+function deserializeMessage(line5) {
+  return JSONRPCMessageSchema.parse(JSON.parse(line5));
 }
 function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
@@ -13393,13 +13393,14 @@ var StdioServerTransport = class {
 // package.json
 var package_default = {
   name: "ua-market-mcp",
-  version: "0.10.0",
+  version: "0.11.0",
   description: "MCP: \u043F\u043E\u0448\u0443\u043A \u0456 \u043F\u043E\u0440\u0456\u0432\u043D\u044F\u043D\u043D\u044F \u0446\u0456\u043D \u043D\u0430 Rozetka, Prom, OLX \u0442\u0430 Hotline",
   type: "module",
   license: "MIT",
   scripts: {
     build: "esbuild src/main.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/core.cjs && esbuild src/launcher.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/index.cjs",
     "build:ha": "esbuild src/serve.js --bundle --platform=node --target=node20 --format=cjs --outfile=ha/ua_market/server.cjs",
+    "build:home": "esbuild src/home/serve.js --bundle --platform=node --target=node20 --format=cjs --outfile=ha/home_widget/server.cjs",
     release: "npm run build && npm run build:ha && node scripts/release.mjs",
     test: "node --test"
   },
@@ -13565,9 +13566,9 @@ var util;
   };
   util2.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) : (object3) => {
     const keys = [];
-    for (const key in object3) {
-      if (Object.prototype.hasOwnProperty.call(object3, key)) {
-        keys.push(key);
+    for (const key2 in object3) {
+      if (Object.prototype.hasOwnProperty.call(object3, key2)) {
+        keys.push(key2);
       }
     }
     return keys;
@@ -13967,10 +13968,10 @@ var ParseStatus = class _ParseStatus {
   static async mergeObjectAsync(status, pairs) {
     const syncPairs = [];
     for (const pair of pairs) {
-      const key = await pair.key;
+      const key2 = await pair.key;
       const value = await pair.value;
       syncPairs.push({
-        key,
+        key: key2,
         value
       });
     }
@@ -13979,17 +13980,17 @@ var ParseStatus = class _ParseStatus {
   static mergeObjectSync(status, pairs) {
     const finalObject = {};
     for (const pair of pairs) {
-      const { key, value } = pair;
-      if (key.status === "aborted")
+      const { key: key2, value } = pair;
+      if (key2.status === "aborted")
         return INVALID;
       if (value.status === "aborted")
         return INVALID;
-      if (key.status === "dirty")
+      if (key2.status === "dirty")
         status.dirty();
       if (value.status === "dirty")
         status.dirty();
-      if (key.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
-        finalObject[key.value] = value.value;
+      if (key2.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
+        finalObject[key2.value] = value.value;
       }
     }
     return { status: status.value, value: finalObject };
@@ -14014,12 +14015,12 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path, key) {
+  constructor(parent, value, path, key2) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
     this._path = path;
-    this._key = key;
+    this._key = key2;
   }
   get path() {
     if (!this._cachedPath.length) {
@@ -15764,9 +15765,9 @@ ZodArray2.create = (schema, params) => {
 function deepPartialify(schema) {
   if (schema instanceof ZodObject2) {
     const newShape = {};
-    for (const key in schema.shape) {
-      const fieldSchema = schema.shape[key];
-      newShape[key] = ZodOptional2.create(deepPartialify(fieldSchema));
+    for (const key2 in schema.shape) {
+      const fieldSchema = schema.shape[key2];
+      newShape[key2] = ZodOptional2.create(deepPartialify(fieldSchema));
     }
     return new ZodObject2({
       ...schema._def,
@@ -15817,29 +15818,29 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
     const { shape, keys: shapeKeys } = this._getCached();
     const extraKeys = [];
     if (!(this._def.catchall instanceof ZodNever2 && this._def.unknownKeys === "strip")) {
-      for (const key in ctx.data) {
-        if (!shapeKeys.includes(key)) {
-          extraKeys.push(key);
+      for (const key2 in ctx.data) {
+        if (!shapeKeys.includes(key2)) {
+          extraKeys.push(key2);
         }
       }
     }
     const pairs = [];
-    for (const key of shapeKeys) {
-      const keyValidator = shape[key];
-      const value = ctx.data[key];
+    for (const key2 of shapeKeys) {
+      const keyValidator = shape[key2];
+      const value = ctx.data[key2];
       pairs.push({
-        key: { status: "valid", value: key },
-        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key)),
-        alwaysSet: key in ctx.data
+        key: { status: "valid", value: key2 },
+        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key2)),
+        alwaysSet: key2 in ctx.data
       });
     }
     if (this._def.catchall instanceof ZodNever2) {
       const unknownKeys = this._def.unknownKeys;
       if (unknownKeys === "passthrough") {
-        for (const key of extraKeys) {
+        for (const key2 of extraKeys) {
           pairs.push({
-            key: { status: "valid", value: key },
-            value: { status: "valid", value: ctx.data[key] }
+            key: { status: "valid", value: key2 },
+            value: { status: "valid", value: ctx.data[key2] }
           });
         }
       } else if (unknownKeys === "strict") {
@@ -15856,15 +15857,15 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
       }
     } else {
       const catchall = this._def.catchall;
-      for (const key of extraKeys) {
-        const value = ctx.data[key];
+      for (const key2 of extraKeys) {
+        const value = ctx.data[key2];
         pairs.push({
-          key: { status: "valid", value: key },
+          key: { status: "valid", value: key2 },
           value: catchall._parse(
-            new ParseInputLazyPath(ctx, value, ctx.path, key)
+            new ParseInputLazyPath(ctx, value, ctx.path, key2)
             //, ctx.child(key), value, getParsedType(value)
           ),
-          alwaysSet: key in ctx.data
+          alwaysSet: key2 in ctx.data
         });
       }
     }
@@ -15872,10 +15873,10 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
       return Promise.resolve().then(async () => {
         const syncPairs = [];
         for (const pair of pairs) {
-          const key = await pair.key;
+          const key2 = await pair.key;
           const value = await pair.value;
           syncPairs.push({
-            key,
+            key: key2,
             value,
             alwaysSet: pair.alwaysSet
           });
@@ -16000,8 +16001,8 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
   //   }) as any;
   //   return merged;
   // }
-  setKey(key, schema) {
-    return this.augment({ [key]: schema });
+  setKey(key2, schema) {
+    return this.augment({ [key2]: schema });
   }
   // merge<Incoming extends AnyZodObject>(
   //   merging: Incoming
@@ -16032,9 +16033,9 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
   }
   pick(mask) {
     const shape = {};
-    for (const key of util.objectKeys(mask)) {
-      if (mask[key] && this.shape[key]) {
-        shape[key] = this.shape[key];
+    for (const key2 of util.objectKeys(mask)) {
+      if (mask[key2] && this.shape[key2]) {
+        shape[key2] = this.shape[key2];
       }
     }
     return new _ZodObject({
@@ -16044,9 +16045,9 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
   }
   omit(mask) {
     const shape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      if (!mask[key]) {
-        shape[key] = this.shape[key];
+    for (const key2 of util.objectKeys(this.shape)) {
+      if (!mask[key2]) {
+        shape[key2] = this.shape[key2];
       }
     }
     return new _ZodObject({
@@ -16062,12 +16063,12 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
   }
   partial(mask) {
     const newShape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      const fieldSchema = this.shape[key];
-      if (mask && !mask[key]) {
-        newShape[key] = fieldSchema;
+    for (const key2 of util.objectKeys(this.shape)) {
+      const fieldSchema = this.shape[key2];
+      if (mask && !mask[key2]) {
+        newShape[key2] = fieldSchema;
       } else {
-        newShape[key] = fieldSchema.optional();
+        newShape[key2] = fieldSchema.optional();
       }
     }
     return new _ZodObject({
@@ -16077,16 +16078,16 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
   }
   required(mask) {
     const newShape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      if (mask && !mask[key]) {
-        newShape[key] = this.shape[key];
+    for (const key2 of util.objectKeys(this.shape)) {
+      if (mask && !mask[key2]) {
+        newShape[key2] = this.shape[key2];
       } else {
-        const fieldSchema = this.shape[key];
+        const fieldSchema = this.shape[key2];
         let newField = fieldSchema;
         while (newField instanceof ZodOptional2) {
           newField = newField._def.innerType;
         }
-        newShape[key] = newField;
+        newShape[key2] = newField;
       }
     }
     return new _ZodObject({
@@ -16330,14 +16331,14 @@ function mergeValues2(a, b) {
     return { valid: true, data: a };
   } else if (aType === ZodParsedType.object && bType === ZodParsedType.object) {
     const bKeys = util.objectKeys(b);
-    const sharedKeys = util.objectKeys(a).filter((key) => bKeys.indexOf(key) !== -1);
+    const sharedKeys = util.objectKeys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
     const newObj = { ...a, ...b };
-    for (const key of sharedKeys) {
-      const sharedValue = mergeValues2(a[key], b[key]);
+    for (const key2 of sharedKeys) {
+      const sharedValue = mergeValues2(a[key2], b[key2]);
       if (!sharedValue.valid) {
         return { valid: false };
       }
-      newObj[key] = sharedValue.data;
+      newObj[key2] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   } else if (aType === ZodParsedType.array && bType === ZodParsedType.array) {
@@ -16501,11 +16502,11 @@ var ZodRecord2 = class _ZodRecord extends ZodType2 {
     const pairs = [];
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    for (const key in ctx.data) {
+    for (const key2 in ctx.data) {
       pairs.push({
-        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, key)),
-        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key], ctx.path, key)),
-        alwaysSet: key in ctx.data
+        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, key2)),
+        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key2], ctx.path, key2)),
+        alwaysSet: key2 in ctx.data
       });
     }
     if (ctx.common.async) {
@@ -16553,9 +16554,9 @@ var ZodMap = class extends ZodType2 {
     }
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    const pairs = [...ctx.data.entries()].map(([key, value], index) => {
+    const pairs = [...ctx.data.entries()].map(([key2, value], index) => {
       return {
-        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, [index, "key"])),
+        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, [index, "key"])),
         value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [index, "value"]))
       };
     });
@@ -16563,30 +16564,30 @@ var ZodMap = class extends ZodType2 {
       const finalMap = /* @__PURE__ */ new Map();
       return Promise.resolve().then(async () => {
         for (const pair of pairs) {
-          const key = await pair.key;
+          const key2 = await pair.key;
           const value = await pair.value;
-          if (key.status === "aborted" || value.status === "aborted") {
+          if (key2.status === "aborted" || value.status === "aborted") {
             return INVALID;
           }
-          if (key.status === "dirty" || value.status === "dirty") {
+          if (key2.status === "dirty" || value.status === "dirty") {
             status.dirty();
           }
-          finalMap.set(key.value, value.value);
+          finalMap.set(key2.value, value.value);
         }
         return { status: status.value, value: finalMap };
       });
     } else {
       const finalMap = /* @__PURE__ */ new Map();
       for (const pair of pairs) {
-        const key = pair.key;
+        const key2 = pair.key;
         const value = pair.value;
-        if (key.status === "aborted" || value.status === "aborted") {
+        if (key2.status === "aborted" || value.status === "aborted") {
           return INVALID;
         }
-        if (key.status === "dirty" || value.status === "dirty") {
+        if (key2.status === "dirty" || value.status === "dirty") {
           status.dirty();
         }
-        finalMap.set(key.value, value.value);
+        finalMap.set(key2.value, value.value);
       }
       return { status: status.value, value: finalMap };
     }
@@ -17727,19 +17728,19 @@ var getRefs = (options) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/errorMessages.js
-function addErrorMessage(res, key, errorMessage, refs) {
+function addErrorMessage(res, key2, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
   if (errorMessage) {
     res.errorMessage = {
       ...res.errorMessage,
-      [key]: errorMessage
+      [key2]: errorMessage
     };
   }
 }
-function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
-  res[key] = value;
-  addErrorMessage(res, key, errorMessage, refs);
+function setResponseValueAndErrors(res, key2, value, errorMessage, refs) {
+  res[key2] = value;
+  addErrorMessage(res, key2, errorMessage, refs);
 }
 
 // node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
@@ -18331,11 +18332,11 @@ function parseRecordDef(def, refs) {
     return {
       type: "object",
       required: def.keyType._def.values,
-      properties: def.keyType._def.values.reduce((acc, key) => ({
+      properties: def.keyType._def.values.reduce((acc, key2) => ({
         ...acc,
-        [key]: parseDef(def.valueType._def, {
+        [key2]: parseDef(def.valueType._def, {
           ...refs,
-          currentPath: [...refs.currentPath, "properties", key]
+          currentPath: [...refs.currentPath, "properties", key2]
         }) ?? parseAnyDef(refs)
       }), {}),
       additionalProperties: refs.rejectedAdditionalProperties
@@ -18402,10 +18403,10 @@ function parseMapDef(def, refs) {
 // node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
-  const actualKeys = Object.keys(def.values).filter((key) => {
-    return typeof object3[object3[key]] !== "number";
+  const actualKeys = Object.keys(def.values).filter((key2) => {
+    return typeof object3[object3[key2]] !== "number";
   });
-  const actualValues = actualKeys.map((key) => object3[key]);
+  const actualValues = actualKeys.map((key2) => object3[key2]);
   const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
   return {
     type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
@@ -19959,8 +19960,8 @@ function isPlainObject2(value) {
 }
 function mergeCapabilities(base, additional) {
   const result = { ...base };
-  for (const key in additional) {
-    const k = key;
+  for (const key2 in additional) {
+    const k = key2;
     const addValue = additional[k];
     if (addValue === void 0)
       continue;
@@ -20764,12 +20765,12 @@ function toolInputElementCount(value, max) {
           stack.push(child);
       }
     } else {
-      for (const key in node) {
-        if (!Object.prototype.hasOwnProperty.call(node, key))
+      for (const key2 in node) {
+        if (!Object.prototype.hasOwnProperty.call(node, key2))
           continue;
         if (++count > max)
           return count;
-        const child = node[key];
+        const child = node[key2];
         if (child !== null && typeof child === "object")
           stack.push(child);
       }
@@ -21607,6 +21608,24 @@ var nextSlot = /* @__PURE__ */ new Map();
 var SourceError = class extends Error {
 };
 var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+var policies = /* @__PURE__ */ new Map();
+function limitHost(host, { gap, jitter = 0, ttl, max, windowMs, cooldownMs, name = host }) {
+  policies.set(host, { gap, jitter, ttl, max, windowMs, cooldownMs, name, used: [], blockedUntil: 0 });
+}
+var mins = (ms) => Math.max(1, Math.ceil(ms / 6e4));
+function hostBudget(host, now = Date.now()) {
+  const p = policies.get(host);
+  if (!p) return null;
+  p.used = p.used.filter((t) => now - t < p.windowMs);
+  const wait = p.blockedUntil > now ? p.blockedUntil - now : p.used.length >= p.max ? p.used[0] + p.windowMs - now : 0;
+  return { left: p.max - p.used.length, max: p.max, windowMin: mins(p.windowMs), blocked: p.blockedUntil > now, waitMin: wait ? mins(wait) : 0 };
+}
+function reserve(p, host) {
+  const b = hostBudget(host);
+  if (b.blocked) throw new SourceError(`${p.name}: \u0441\u0430\u0439\u0442 \u043D\u0435\u0434\u0430\u0432\u043D\u043E \u043E\u0442\u043A\u0430\u0437\u0430\u043B (403/429), \u0437\u0430\u043F\u0440\u043E\u0441\u044B \u043D\u0430 \u043F\u0430\u0443\u0437\u0435 \u0435\u0449\u0451 ${b.waitMin} \u043C\u0438\u043D`);
+  if (b.left <= 0) throw new SourceError(`${p.name}: \u043B\u0438\u043C\u0438\u0442 ${p.max} \u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u0437\u0430 ${b.windowMin} \u043C\u0438\u043D \u0438\u0441\u0447\u0435\u0440\u043F\u0430\u043D, \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0447\u0435\u0440\u0435\u0437 ${b.waitMin} \u043C\u0438\u043D. \u0422\u0430\u043A IP \u043D\u0435 \u043F\u043E\u043F\u0430\u0434\u0451\u0442 \u0432 \u0431\u043B\u043E\u043A`);
+  p.used.push(Date.now());
+}
 async function waitTurn(host, gap = GAP_MS) {
   const now = Date.now();
   const at2 = Math.max(now, nextSlot.get(host) ?? 0);
@@ -21614,13 +21633,19 @@ async function waitTurn(host, gap = GAP_MS) {
   if (at2 > now) await sleep(at2 - now);
 }
 var forget = (url) => cache.delete(String(url));
-async function getText(url, headers = {}, { body: post, gap, ttl = CACHE_MS, before } = {}) {
+async function getText(url, headers = {}, { body: post, gap, ttl, before } = {}) {
   const href = String(url);
-  const key = post ? `${href}
-${post}` : href;
-  const hit = cache.get(key);
-  if (hit && Date.now() - hit.t < ttl) return hit.body;
   const host = new URL(href).host;
+  const policy = policies.get(host);
+  ttl ??= policy?.ttl ?? CACHE_MS;
+  const key2 = post ? `${href}
+${post}` : href;
+  const hit = cache.get(key2);
+  if (hit && Date.now() - hit.t < ttl) return hit.body;
+  if (policy) {
+    reserve(policy, host);
+    gap ??= policy.gap + Math.round(Math.random() * policy.jitter);
+  }
   before?.();
   await waitTurn(host, gap);
   let res, body;
@@ -21635,6 +21660,7 @@ ${post}` : href;
     throw new SourceError(e.name === "TimeoutError" ? `${host}: \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u0437\u0430 15 \u0441` : `${host}: \u043E\u0448\u0438\u0431\u043A\u0430 \u0441\u0435\u0442\u0438 (${e.cause?.code ?? e.message})`);
   }
   if (res.headers.get("cf-mitigated") === "challenge") throw new SourceError(`${host}: \u0441\u0430\u0439\u0442 \u043F\u043E\u043A\u0430\u0437\u0430\u043B \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443 \u043D\u0430 \u0431\u043E\u0442\u0430, \u0434\u0430\u043D\u043D\u044B\u0445 \u043D\u0435\u0442`);
+  if (policy && (res.status === 403 || res.status === 429)) policy.blockedUntil = Date.now() + (res.status === 403 ? policy.cooldownMs : policy.cooldownMs / 2);
   if (res.status === 403) {
     const h = (n) => res.headers.get(n) ?? "-";
     const said = body.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
@@ -21648,11 +21674,11 @@ ${post}` : href;
     cache.clear();
     cacheSize = body.length;
   }
-  cache.set(key, { t: Date.now(), body });
+  cache.set(key2, { t: Date.now(), body });
   return body;
 }
-async function getJson(url) {
-  const t = await getText(url);
+async function getJson(url, headers, opts) {
+  const t = await getText(url, headers, opts);
   try {
     return JSON.parse(t);
   } catch {
@@ -21910,8 +21936,8 @@ function codePointToString(code) {
   return String.fromCharCode((code >> 10) + 55296, (code & 1023) + 56320);
 }
 var loneSurrogate = /(?:[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/;
-var Position = function Position2(line4, col) {
-  this.line = line4;
+var Position = function Position2(line5, col) {
+  this.line = line5;
   this.column = col;
 };
 Position.prototype.offset = function offset(n) {
@@ -21925,12 +21951,12 @@ var SourceLocation = function SourceLocation2(p, start, end) {
   }
 };
 function getLineInfo(input, offset2) {
-  for (var line4 = 1, cur = 0; ; ) {
+  for (var line5 = 1, cur = 0; ; ) {
     var nextBreak = nextLineBreak(input, cur, offset2);
     if (nextBreak < 0) {
-      return new Position(line4, offset2 - cur);
+      return new Position(line5, offset2 - cur);
     }
-    ++line4;
+    ++line5;
     cur = nextBreak;
   }
 }
@@ -23176,16 +23202,16 @@ pp$8.parseClassElementName = function(element) {
   }
 };
 pp$8.parseClassMethod = function(method, isGenerator, isAsync2, allowsDirectSuper) {
-  var key = method.key;
+  var key2 = method.key;
   if (method.kind === "constructor") {
     if (isGenerator) {
-      this.raise(key.start, "Constructor can't be a generator");
+      this.raise(key2.start, "Constructor can't be a generator");
     }
     if (isAsync2) {
-      this.raise(key.start, "Constructor can't be an async method");
+      this.raise(key2.start, "Constructor can't be an async method");
     }
   } else if (method.static && checkKeyName(method, "prototype")) {
-    this.raise(key.start, "Classes may not have a static property named prototype");
+    this.raise(key2.start, "Classes may not have a static property named prototype");
   }
   var value = method.value = this.parseMethod(isGenerator, isAsync2, allowsDirectSuper);
   if (method.kind === "get" && value.params.length !== 0) {
@@ -23291,8 +23317,8 @@ function isPrivateNameConflicted(privateNameMap, element) {
 }
 function checkKeyName(node, name) {
   var computed = node.computed;
-  var key = node.key;
-  return !computed && (key.type === "Identifier" && key.name === name || key.type === "Literal" && key.value === name);
+  var key2 = node.key;
+  return !computed && (key2.type === "Identifier" && key2.name === name || key2.type === "Literal" && key2.value === name);
 }
 pp$8.parseExportAllDeclaration = function(node, exports$1) {
   if (this.options.ecmaVersion >= 11) {
@@ -23975,14 +24001,14 @@ pp$5.checkPropClash = function(prop, propHash, refDestructuringErrors) {
   if (this.options.ecmaVersion >= 6 && (prop.computed || prop.method || prop.shorthand)) {
     return;
   }
-  var key = prop.key;
+  var key2 = prop.key;
   var name;
-  switch (key.type) {
+  switch (key2.type) {
     case "Identifier":
-      name = key.name;
+      name = key2.name;
       break;
     case "Literal":
-      name = String(key.value);
+      name = String(key2.value);
       break;
     default:
       return;
@@ -23993,10 +24019,10 @@ pp$5.checkPropClash = function(prop, propHash, refDestructuringErrors) {
       if (propHash.proto) {
         if (refDestructuringErrors) {
           if (refDestructuringErrors.doubleProto < 0) {
-            refDestructuringErrors.doubleProto = key.start;
+            refDestructuringErrors.doubleProto = key2.start;
           }
         } else {
-          this.raiseRecoverable(key.start, "Redefinition of __proto__ property");
+          this.raiseRecoverable(key2.start, "Redefinition of __proto__ property");
         }
       }
       propHash.proto = true;
@@ -24013,7 +24039,7 @@ pp$5.checkPropClash = function(prop, propHash, refDestructuringErrors) {
       redefinition = other.init || other[kind];
     }
     if (redefinition) {
-      this.raiseRecoverable(key.start, "Redefinition of property");
+      this.raiseRecoverable(key2.start, "Redefinition of property");
     }
   } else {
     other = propHash[name] = {
@@ -27493,11 +27519,11 @@ function readNuxt(html) {
   const ret = expr.callee.body.body.find((s) => s.type === "ReturnStatement");
   return ret ? ev(ret.argument) : null;
 }
-function findKey(o, key, test, depth = 0) {
+function findKey(o, key2, test, depth = 0) {
   if (!o || typeof o !== "object" || depth > 14) return null;
-  if (key in o && test(o[key])) return o[key];
+  if (key2 in o && test(o[key2])) return o[key2];
   for (const v of Object.values(o)) {
-    const r = findKey(v, key, test, depth + 1);
+    const r = findKey(v, key2, test, depth + 1);
     if (r) return r;
   }
   return null;
@@ -27677,11 +27703,16 @@ async function details2(path) {
 // src/olx.js
 var olx_exports = {};
 __export(olx_exports, {
+  HOST: () => HOST,
+  LIMITS: () => LIMITS,
   details: () => details3,
   search: () => search3
 });
-var API2 = "https://www.olx.ua/api/v1/offers/";
-var param = (i2, key) => (i2.params ?? []).find((p) => p.key === key)?.value;
+var HOST = "www.olx.ua";
+var API2 = `https://${HOST}/api/v1/offers/`;
+var LIMITS = { gap: 3e3, jitter: 1e3, ttl: 10 * 6e4, max: 12, windowMs: 30 * 6e4, cooldownMs: 35 * 6e4, name: "OLX" };
+limitHost(HOST, LIMITS);
+var param = (i2, key2) => (i2.params ?? []).find((p) => p.key === key2)?.value;
 var label = (v) => v && typeof v === "object" ? v.label ?? v.value ?? v.key : v;
 var toOffer2 = (i2) => {
   const p = param(i2, "price");
@@ -27700,7 +27731,7 @@ var toOffer2 = (i2) => {
     url: i2.url
   };
 };
-async function search3({ query, min, max, condition, limit }) {
+async function search3({ query, min, max, condition, limit, newest }) {
   const u = new URL(API2);
   const set = (k, v) => v != null && u.searchParams.set(k, String(v));
   set("query", query);
@@ -27709,6 +27740,7 @@ async function search3({ query, min, max, condition, limit }) {
   set("filter_float_price:from", min);
   set("filter_float_price:to", max);
   set("filter_enum_state", condition);
+  if (newest) set("sort_by", "created_time:desc");
   const d = await getJson(u);
   if (!Array.isArray(d.data)) throw new SourceError("OLX: \u0444\u043E\u0440\u043C\u0430\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0441\u044F");
   const seen = /* @__PURE__ */ new Set();
@@ -28377,7 +28409,7 @@ function parseEncodeTrie(serialized) {
   }
   while (cursor < totalLength) {
     const keyDiff = readDiff();
-    const key = lastTopKey === -1 ? keyDiff : lastTopKey + keyDiff + 1;
+    const key2 = lastTopKey === -1 ? keyDiff : lastTopKey + keyDiff + 1;
     let value;
     if (serialized[cursor] === "&") value = readEntity();
     if (serialized[cursor] === "{") {
@@ -28387,7 +28419,7 @@ function parseEncodeTrie(serialized) {
       const firstValue = readEntity();
       if (serialized[cursor] === "{") throw new Error("Unexpected nested '{' beyond depth 2");
       if (serialized[cursor] === "}") {
-        top.set(key, {
+        top.set(key2, {
           value,
           next: childKey,
           nextValue: firstValue
@@ -28406,14 +28438,14 @@ function parseEncodeTrie(serialized) {
         }
         if (serialized[cursor] !== "}") throw new Error("Unterminated child block");
         cursor++;
-        top.set(key, {
+        top.set(key2, {
           value,
           next: childMap
         });
       }
     } else if (value === void 0) throw new Error(`Malformed encode trie: missing value at index ${cursor}`);
-    else top.set(key, value);
-    lastTopKey = key;
+    else top.set(key2, value);
+    lastTopKey = key2;
   }
   return top;
 }
@@ -29210,7 +29242,7 @@ function combineFuncs(isFirstMatch, isSecondMatch) {
   return (element) => isFirstMatch(element) || isSecondMatch(element);
 }
 function compileTest(options) {
-  const funcs = Object.entries(options).map(([key, value]) => Object.hasOwn(Checks, key) ? Checks[key](value) : getAttribCheck(key, value));
+  const funcs = Object.entries(options).map(([key2, value]) => Object.hasOwn(Checks, key2) ? Checks[key2](value) : getAttribCheck(key2, value));
   return funcs.length === 0 ? null : funcs.reduce(combineFuncs);
 }
 function testElement(options, node) {
@@ -29317,11 +29349,11 @@ function exactKey(text, nameStart, length) {
 function pairIndex(c0, c12) {
   return (c0 * 3 << 3 ^ c12) & 1023;
 }
-function bucketOne(key, buckets) {
-  return (Math.imul(key, BUCKET_HASH_1) >>> 16) * buckets >>> 16;
+function bucketOne(key2, buckets) {
+  return (Math.imul(key2, BUCKET_HASH_1) >>> 16) * buckets >>> 16;
 }
-function bucketTwo(key, buckets) {
-  return (Math.imul(key, BUCKET_HASH_2) >>> 16) * buckets >>> 16;
+function bucketTwo(key2, buckets) {
+  return (Math.imul(key2, BUCKET_HASH_2) >>> 16) * buckets >>> 16;
 }
 function initDecodeData(packed) {
   const [data2, values] = packed;
@@ -29348,10 +29380,10 @@ function initDecodeData(packed) {
     const valueLength = (meta1 >> 5) + 1;
     name = name.slice(0, prefixLength) + data2.slice(suffixOffset, suffixOffset + length - prefixLength);
     suffixOffset += length - prefixLength;
-    const key = exactKey(name, 0, length);
-    let slot = 2 * ((data2.charCodeAt(choicesStart + Math.floor(index / 6)) - 48 & 1 << index % 6) === 0 ? bucketOne : bucketTwo)(key, buckets);
+    const key2 = exactKey(name, 0, length);
+    let slot = 2 * ((data2.charCodeAt(choicesStart + Math.floor(index / 6)) - 48 & 1 << index % 6) === 0 ? bucketOne : bucketTwo)(key2, buckets);
     if (keys[slot] !== 0) slot += 1;
-    keys[slot] = key;
+    keys[slot] = key2;
     if (length > 4) {
       const middle = name.slice(2, length - 2);
       const existing = middleOffsets.get(middle);
@@ -29419,13 +29451,13 @@ function findSlotHtml(text, start, length) {
   const c2 = text.charCodeAt(start + length - 2);
   const c3 = text.charCodeAt(start + length - 1);
   if ((c0 | c12 | c2 | c3) > 127) return -1;
-  const key = c0 << 25 | c12 << 18 | c2 << 11 | CHAR_REMAP[c3] << 5 | length;
-  let slot = 2 * ((Math.imul(key, BUCKET_HASH_1) >>> 16) * htmlBuckets >>> 16);
+  const key2 = c0 << 25 | c12 << 18 | c2 << 11 | CHAR_REMAP[c3] << 5 | length;
+  let slot = 2 * ((Math.imul(key2, BUCKET_HASH_1) >>> 16) * htmlBuckets >>> 16);
   for (let attempt = 0; ; attempt++) {
-    if (htmlKeys[slot] === key && (length <= 4 || isMidMatchHtml(slot, text, start, length))) return slot;
-    if (htmlKeys[slot + 1] === key && (length <= 4 || isMidMatchHtml(slot + 1, text, start, length))) return slot + 1;
+    if (htmlKeys[slot] === key2 && (length <= 4 || isMidMatchHtml(slot, text, start, length))) return slot;
+    if (htmlKeys[slot + 1] === key2 && (length <= 4 || isMidMatchHtml(slot + 1, text, start, length))) return slot + 1;
     if (attempt === 1) return -1;
-    slot = 2 * ((Math.imul(key, BUCKET_HASH_2) >>> 16) * htmlBuckets >>> 16);
+    slot = 2 * ((Math.imul(key2, BUCKET_HASH_2) >>> 16) * htmlBuckets >>> 16);
   }
 }
 function isMidMatchHtml(slot, text, start, length) {
@@ -29810,10 +29842,10 @@ function replaceQuotes(value) {
   return value.replaceAll('"', "&quot;");
 }
 function hasHtmlEncoding(attributes, options) {
-  for (const key in attributes) {
+  for (const key2 in attributes) {
     var _options$encodeEntiti2;
-    if (!Object.hasOwn(attributes, key) || key.toLowerCase() !== "encoding") continue;
-    let value = String(attributes[key]);
+    if (!Object.hasOwn(attributes, key2) || key2.toLowerCase() !== "encoding") continue;
+    let value = String(attributes[key2]);
     if (((_options$encodeEntiti2 = options.encodeEntities) !== null && _options$encodeEntiti2 !== void 0 ? _options$encodeEntiti2 : options.decodeEntities) === false) value = decodeHTMLAttribute(value);
     return value === "text/html" || value === "application/xhtml+xml" || reHtmlEncoding.test(value);
   }
@@ -29826,11 +29858,11 @@ function formatAttributes(attributes, options, xmlMode) {
   const isForeign = typeof xmlMode === "string";
   const isShowEmpty = !!((_options$emptyAttrs = options.emptyAttrs) !== null && _options$emptyAttrs !== void 0 ? _options$emptyAttrs : xmlMode);
   let result = "";
-  for (const key in attributes) {
+  for (const key2 in attributes) {
     var _attributeNames$get;
-    if (!Object.hasOwn(attributes, key)) continue;
-    const value = attributes[key];
-    const k = isForeign ? (_attributeNames$get = attributeNames.get(key)) !== null && _attributeNames$get !== void 0 ? _attributeNames$get : key : key;
+    if (!Object.hasOwn(attributes, key2)) continue;
+    const value = attributes[key2];
+    const k = isForeign ? (_attributeNames$get = attributeNames.get(key2)) !== null && _attributeNames$get !== void 0 ? _attributeNames$get : key2 : key2;
     result += !isShowEmpty && (value == null || value === "") ? ` ${k}` : ` ${k}="${encode2(value == null ? "" : String(value))}"`;
   }
   return result;
@@ -31479,7 +31511,7 @@ function textOf(el) {
   } else raw += child.rawText;
   return text + decode(raw);
 }
-var hasOwn2 = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+var hasOwn2 = (obj, key2) => Object.prototype.hasOwnProperty.call(obj, key2);
 var selectOptions = {
   xmlMode: true,
   adapter: matcher,
@@ -31894,10 +31926,10 @@ var HTMLElement = class HTMLElement2 extends Node3 {
       this.childNodes[o++] = node;
     });
     this.childNodes.length = o;
-    const attrs = Object.keys(this.rawAttributes).map((key) => {
-      const val = this.quoteAttribute(this.rawAttributes[key]);
-      if (val === "null" || val === '""') return key;
-      return `${key}=${val}`;
+    const attrs = Object.keys(this.rawAttributes).map((key2) => {
+      const val = this.quoteAttribute(this.rawAttributes[key2]);
+      if (val === "null" || val === '""') return key2;
+      return `${key2}=${val}`;
     }).join(" ");
     this.rawAttrs = attrs;
     this._rawAttrsSeparator = " ";
@@ -32039,16 +32071,16 @@ var HTMLElement = class HTMLElement2 extends Node3 {
     if (this._attrs) return this._attrs;
     this._attrs = {};
     const attrs = this.rawAttributes;
-    for (const key in attrs) {
-      const val = attrs[key] || "";
-      this._attrs[key.toLowerCase()] = decodeAttribute(val);
+    for (const key2 in attrs) {
+      const val = attrs[key2] || "";
+      this._attrs[key2.toLowerCase()] = decodeAttribute(val);
     }
     return this._attrs;
   }
   get attributes() {
     const ret_attrs = {};
     const attrs = this.rawAttributes;
-    for (const key in attrs) ret_attrs[key] = decodeAttribute(attrs[key] || "");
+    for (const key2 in attrs) ret_attrs[key2] = decodeAttribute(attrs[key2] || "");
     return ret_attrs;
   }
   /**
@@ -32063,21 +32095,21 @@ var HTMLElement = class HTMLElement2 extends Node3 {
       const names = /* @__PURE__ */ new Set();
       let match;
       while (match = re.exec(this.rawAttrs)) {
-        const key = match[1];
-        if (key === "__proto__") continue;
-        const name = /[A-Z]/.test(key) ? key.replace(/[A-Z]+/g, (c) => c.toLowerCase()) : key;
+        const key2 = match[1];
+        if (key2 === "__proto__") continue;
+        const name = /[A-Z]/.test(key2) ? key2.replace(/[A-Z]+/g, (c) => c.toLowerCase()) : key2;
         if (names.has(name)) continue;
         names.add(name);
         let val = match[2] || null;
         if (val && (val[0] === `'` || val[0] === `"`)) val = val.slice(1, val.length - 1);
-        attrs[key] = val;
+        attrs[key2] = val;
       }
     }
     this._rawAttrs = attrs;
     return attrs;
   }
-  removeAttribute(key) {
-    const k2 = key.toLowerCase();
+  removeAttribute(key2) {
+    const k2 = key2.toLowerCase();
     const attrs = this.rawAttributes;
     for (const k of Object.keys(attrs)) if (k.toLowerCase() === k2) delete attrs[k];
     if (this._attrs) delete this._attrs[k2];
@@ -32088,7 +32120,7 @@ var HTMLElement = class HTMLElement2 extends Node3 {
       return `${name}=${val}`;
     }).join(" ");
     if (k2 === "id") this._id = "";
-    if (key.toLowerCase() === "class") this.syncClassList();
+    if (key2.toLowerCase() === "class") this.syncClassList();
     return this;
   }
   /**
@@ -32096,19 +32128,19 @@ var HTMLElement = class HTMLElement2 extends Node3 {
   */
   syncClassList() {
     const attrs = this.rawAttributes;
-    const key = Object.keys(attrs).find((k) => k.toLowerCase() === "class");
-    const value = key ? decodeAttribute(attrs[key] || "") : "";
+    const key2 = Object.keys(attrs).find((k) => k.toLowerCase() === "class");
+    const value = key2 ? decodeAttribute(attrs[key2] || "") : "";
     this.classList._reset(splitClassNames(value));
   }
-  hasAttribute(key) {
-    return hasOwn2(this.attrs, key.toLowerCase());
+  hasAttribute(key2) {
+    return hasOwn2(this.attrs, key2.toLowerCase());
   }
   /**
   * Get an attribute
   * @return {string | undefined} value of the attribute; or undefined if not exist
   */
-  getAttribute(key) {
-    const k = key.toLowerCase();
+  getAttribute(key2) {
+    const k = key2.toLowerCase();
     return hasOwn2(this.attrs, k) ? this.attrs[k] : void 0;
   }
   /**
@@ -32116,16 +32148,16 @@ var HTMLElement = class HTMLElement2 extends Node3 {
   * @param {string} key The attribute name
   * @param {string} value The value to set, or null / undefined to remove an attribute
   */
-  setAttribute(key, value) {
+  setAttribute(key2, value) {
     if (arguments.length < 2) throw new Error("Failed to execute 'setAttribute' on 'Element'");
-    const k2 = key.toLowerCase();
+    const k2 = key2.toLowerCase();
     const attrs = this.rawAttributes;
     for (const k in attrs) if (k.toLowerCase() === k2) {
-      key = k;
+      key2 = k;
       break;
     }
-    attrs[key] = String(value);
-    if (this._attrs) this._attrs[k2] = decodeAttribute(attrs[key]);
+    attrs[key2] = String(value);
+    if (this._attrs) this._attrs[k2] = decodeAttribute(attrs[key2]);
     this._rawAttrsSeparator = " ";
     this.rawAttrs = Object.keys(attrs).map((name) => {
       const val = this.quoteAttribute(attrs[name]);
@@ -32907,9 +32939,9 @@ function base_parse(data2, options = {}) {
     if (!leadingSlash) {
       const attrs = {};
       if (kIdOrClassPattern.test(attributes)) for (let attMatch; attMatch = kAttributePattern.exec(attributes); ) {
-        const { 1: key, 2: val } = attMatch;
-        if (key.length !== 2 && key.length !== 5) continue;
-        const name = key.toLowerCase();
+        const { 1: key2, 2: val } = attMatch;
+        if (key2.length !== 2 && key2.length !== 5) continue;
+        const name = key2.toLowerCase();
         if ((name === "id" || name === "class") && !hasOwn2(attrs, name)) {
           const value = val !== void 0 && (val[0] === `'` || val[0] === `"`) ? val.slice(1, val.length - 1) : val || "";
           attrs[name] = value.includes("&") ? decodeAttribute(value) : value;
@@ -33917,6 +33949,159 @@ ${rows.slice(0, limit).map((r) => r.text).join("\n")}` : `## ${name}: \u043D\u04
   return { text: parts.join("\n\n"), failed: res.every((r) => r.status === "rejected") };
 }
 
+// src/watch.js
+var import_node_fs = require("node:fs");
+var import_node_os = require("node:os");
+var import_node_path = require("node:path");
+var MAX_WATCHES = 10;
+var MAX_SEEN = 400;
+var SHOW = 10;
+var stateFile = () => (0, import_node_path.join)(process.env.UA_MARKET_STATE ?? (0, import_node_path.join)((0, import_node_os.homedir)(), ".ua-market"), "olx-watch.json");
+function load2() {
+  try {
+    const d = JSON.parse((0, import_node_fs.readFileSync)(stateFile(), "utf8"));
+    return d && typeof d.watches === "object" ? d : { watches: {} };
+  } catch (e) {
+    if (e.code === "ENOENT") return { watches: {} };
+    throw new SourceError(`\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u043F\u043E\u0438\u0441\u043A\u0438: ${e.message}`);
+  }
+}
+function save(d) {
+  const f = stateFile();
+  (0, import_node_fs.mkdirSync)((0, import_node_path.dirname)(f), { recursive: true });
+  (0, import_node_fs.writeFileSync)(`${f}.tmp`, JSON.stringify(d, null, 1));
+  (0, import_node_fs.renameSync)(`${f}.tmp`, f);
+}
+var queue = Promise.resolve();
+var locked = (fn) => (args) => {
+  const run = queue.then(() => fn(args ?? {}));
+  queue = run.catch(() => {
+  });
+  return run;
+};
+var key = (name) => name.trim().toLowerCase();
+var rub = (v) => `${Math.round(v).toLocaleString("ru-RU").replace(/\s/g, " ")} \u20B4`;
+var when = (iso) => iso ? new Date(iso).toLocaleString("ru-RU", { timeZone: "Europe/Kyiv", dateStyle: "short", timeStyle: "short" }) : "\u0435\u0449\u0451 \u043D\u0435 \u0431\u044B\u043B\u043E";
+var describe = (w) => [
+  `\xAB${w.query}\xBB`,
+  w.min != null && `\u043E\u0442 ${rub(w.min)}`,
+  w.max != null && `\u0434\u043E ${rub(w.max)}`,
+  w.condition === "used" ? "\u0431/\u0443" : w.condition === "new" ? "\u043D\u043E\u0432\u043E\u0435" : null,
+  w.exclude?.length && `\u0431\u0435\u0437 \u0441\u043B\u043E\u0432: ${w.exclude.join(", ")}`,
+  w.strict && "\u0441\u0442\u0440\u043E\u0433\u043E \u043F\u043E \u043C\u043E\u0434\u0435\u043B\u0438"
+].filter(Boolean).join(", ");
+var line3 = (o, extra) => `- ${o.price != null ? rub(o.price) : "\u0446\u0435\u043D\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430"}${extra ? ` (${extra})` : ""} | ${o.title} | ${[o.condition, o.place, o.date && `\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u043E ${o.date}`].filter(Boolean).join(" | ")} | ${o.url} | ref=${o.ref}`;
+async function fetchMatches(w) {
+  const { offers } = await search3({ query: w.query, min: w.min, max: w.max, condition: w.condition, limit: 40, newest: true });
+  const bad = (w.exclude ?? []).map((x) => x.toLowerCase());
+  return offers.filter((o) => o.currency === "UAH" && (w.max == null || o.price > 0) && // «обмен» и «даром» с ценой 0 не нужны
+  !bad.some((x) => o.title.toLowerCase().includes(x)) && (!w.strict || matchesModel(o.title, w.query)));
+}
+function remember(w, offers) {
+  for (const o of offers) {
+    delete w.seen[o.ref];
+    w.seen[o.ref] = o.price;
+  }
+  const ids = Object.keys(w.seen);
+  for (const id of ids.slice(0, Math.max(0, ids.length - MAX_SEEN))) delete w.seen[id];
+}
+var budgetNote = () => {
+  const b = hostBudget(HOST);
+  return b.blocked ? `OLX \u043D\u0430 \u043F\u0430\u0443\u0437\u0435 \u043F\u043E\u0441\u043B\u0435 \u043E\u0442\u043A\u0430\u0437\u0430 \u0435\u0449\u0451 ${b.waitMin} \u043C\u0438\u043D.` : `\u0417\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043A OLX \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C ${b.left} \u0438\u0437 ${b.max} \u043D\u0430 ${b.windowMin} \u043C\u0438\u043D.`;
+};
+var addWatch = locked(async ({ name, query, min_price: min, max_price: max, condition, exclude, strict }) => {
+  if (min != null && max != null && min > max) throw new SourceError("min_price \u0431\u043E\u043B\u044C\u0448\u0435, \u0447\u0435\u043C max_price");
+  const d = load2();
+  const label2 = (name ?? query).trim();
+  const k = key(label2);
+  const old = d.watches[k];
+  if (!old && Object.keys(d.watches).length >= MAX_WATCHES) throw new SourceError(`\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u043E \u0443\u0436\u0435 ${MAX_WATCHES} \u043F\u043E\u0438\u0441\u043A\u043E\u0432: \u0443\u0434\u0430\u043B\u0438\u0442\u0435 \u043D\u0435\u043D\u0443\u0436\u043D\u044B\u0439 \u0447\u0435\u0440\u0435\u0437 olx_watch_remove. \u041A\u0430\u0436\u0434\u044B\u0439 \u043F\u043E\u0438\u0441\u043A \u2014 \u044D\u0442\u043E \u0437\u0430\u043F\u0440\u043E\u0441 \u043A OLX \u043F\u0440\u0438 \u043A\u0430\u0436\u0434\u043E\u0439 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0435`);
+  const w = { name: label2, query: query.trim(), min: min ?? null, max: max ?? null, condition: condition ?? null, exclude: (exclude ?? []).map((x) => x.trim()).filter(Boolean), strict: !!strict, created: old?.created ?? (/* @__PURE__ */ new Date()).toISOString(), lastCheck: null, seen: null };
+  d.watches[k] = w;
+  let out;
+  try {
+    const found = await fetchMatches(w);
+    w.seen = {};
+    remember(w, found);
+    w.lastCheck = (/* @__PURE__ */ new Date()).toISOString();
+    const cheap = [...found].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity)).slice(0, SHOW);
+    out = [
+      `${old ? "\u041E\u0431\u043D\u043E\u0432\u043B\u0451\u043D" : "\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D"} \u043F\u043E\u0438\u0441\u043A \xAB${label2}\xBB: ${describe(w)}.`,
+      found.length ? `\u0421\u0435\u0439\u0447\u0430\u0441 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0442 ${found.length}, \u0441\u0430\u043C\u044B\u0435 \u0434\u0435\u0448\u0451\u0432\u044B\u0435:
+${cheap.map((o) => line3(o)).join("\n")}` : "\u0421\u0435\u0439\u0447\u0430\u0441 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0438\u0445 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0439 \u043D\u0435\u0442.",
+      "\u041E\u043D\u0438 \u0437\u0430\u043F\u043E\u043C\u043D\u0435\u043D\u044B: olx_watch_check \u0434\u0430\u043B\u044C\u0448\u0435 \u043F\u043E\u043A\u0430\u0436\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u043E\u0432\u044B\u0435 \u0438 \u043F\u043E\u0434\u0435\u0448\u0435\u0432\u0435\u0432\u0448\u0438\u0435."
+    ];
+  } catch (e) {
+    if (!(e instanceof SourceError)) throw e;
+    out = [`\u041F\u043E\u0438\u0441\u043A \xAB${label2}\xBB \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D, \u043D\u043E OLX \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B: ${e.message}`, "\u041F\u0435\u0440\u0432\u0430\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043F\u043E\u043A\u0430\u0436\u0435\u0442 \u0432\u0441\u0451, \u0447\u0442\u043E \u043F\u043E\u0434\u0445\u043E\u0434\u0438\u0442, \u0438 \u0437\u0430\u043F\u043E\u043C\u043D\u0438\u0442 \u044D\u0442\u043E."];
+  }
+  save(d);
+  return [...out, budgetNote()].join("\n");
+});
+var checkWatches = locked(async ({ name }) => {
+  const d = load2();
+  const all = Object.values(d.watches);
+  if (!all.length) return "\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0445 \u043F\u043E\u0438\u0441\u043A\u043E\u0432 \u043D\u0435\u0442. \u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 olx_watch_add.";
+  const list2 = name ? all.filter((w) => key(w.name) === key(name)) : all;
+  if (!list2.length) throw new SourceError(`\u041F\u043E\u0438\u0441\u043A\u0430 \xAB${name}\xBB \u043D\u0435\u0442. \u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B: ${all.map((w) => w.name).join(", ")}`);
+  const parts = [];
+  let found = 0, stopped = null;
+  for (const w of list2) {
+    if (stopped) {
+      parts.push(`## ${w.name}: \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D \u2014 ${stopped}`);
+      continue;
+    }
+    let offers;
+    try {
+      offers = await fetchMatches(w);
+    } catch (e) {
+      if (!(e instanceof SourceError)) throw e;
+      if (/лимит|пауз|403|429/.test(e.message)) stopped = e.message;
+      parts.push(`## ${w.name}: OLX \u041D\u0415 \u041E\u0422\u0412\u0415\u0422\u0418\u041B
+${e.message}`);
+      continue;
+    }
+    w.lastCheck = (/* @__PURE__ */ new Date()).toISOString();
+    if (!w.seen) {
+      w.seen = {};
+      remember(w, offers);
+      found += offers.length;
+      const cheap = [...offers].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity)).slice(0, SHOW);
+      parts.push(offers.length ? `## ${w.name}: \u043F\u0435\u0440\u0432\u0430\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430, \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0442 ${offers.length}
+${cheap.map((o) => line3(o)).join("\n")}` : `## ${w.name}: \u043F\u0435\u0440\u0432\u0430\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430, \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0438\u0445 \u043D\u0435\u0442`);
+      continue;
+    }
+    const fresh = offers.filter((o) => !(o.ref in w.seen));
+    const cheaper = offers.filter((o) => o.ref in w.seen && w.seen[o.ref] != null && o.price < w.seen[o.ref]).map((o) => [o, w.seen[o.ref]]);
+    remember(w, offers);
+    found += fresh.length + cheaper.length;
+    if (!fresh.length && !cheaper.length) {
+      parts.push(`## ${w.name}: \u043D\u043E\u0432\u043E\u0433\u043E \u043D\u0435\u0442`);
+      continue;
+    }
+    parts.push([
+      `## ${w.name}: ${[fresh.length && `\u043D\u043E\u0432\u044B\u0445 ${fresh.length}`, cheaper.length && `\u043F\u043E\u0434\u0435\u0448\u0435\u0432\u0435\u043B\u043E ${cheaper.length}`].filter(Boolean).join(", ")}`,
+      ...fresh.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity)).slice(0, SHOW).map((o) => line3(o, "\u043D\u043E\u0432\u043E\u0435")),
+      ...cheaper.slice(0, SHOW).map(([o, was]) => line3(o, `\u0431\u044B\u043B\u043E ${rub(was)}`))
+    ].join("\n"));
+  }
+  save(d);
+  const head = found ? `\u041D\u0430\u0439\u0434\u0435\u043D\u043E \u043D\u043E\u0432\u043E\u0433\u043E: ${found}. \u0422\u0435\u043B\u0435\u0444\u043E\u043D \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0430 \u0441\u0435\u0440\u0432\u0435\u0440 \u043D\u0435 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442: \u043D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0438\u043B\u0438 \u043F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C \u043C\u043E\u0436\u043D\u043E \u0441\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F.` : "\u041D\u043E\u0432\u044B\u0445 \u0438 \u043F\u043E\u0434\u0435\u0448\u0435\u0432\u0435\u0432\u0448\u0438\u0445 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0439 \u043D\u0435\u0442.";
+  return { text: [head, ...parts, budgetNote()].join("\n\n"), failed: parts.every((p) => p.includes("\u041D\u0415 \u041E\u0422\u0412\u0415\u0422\u0418\u041B") || p.includes("\u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D")) };
+});
+var listWatches = locked(async () => {
+  const all = Object.values(load2().watches);
+  if (!all.length) return "\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0445 \u043F\u043E\u0438\u0441\u043A\u043E\u0432 \u043D\u0435\u0442.";
+  return [...all.map((w) => `- ${w.name}: ${describe(w)} | \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430: ${when(w.lastCheck)} | \u0437\u0430\u043F\u043E\u043C\u043D\u0435\u043D\u043E \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0439: ${Object.keys(w.seen ?? {}).length}`), budgetNote()].join("\n");
+});
+var removeWatch = locked(async ({ name }) => {
+  const d = load2();
+  if (!d.watches[key(name)]) throw new SourceError(`\u041F\u043E\u0438\u0441\u043A\u0430 \xAB${name}\xBB \u043D\u0435\u0442`);
+  delete d.watches[key(name)];
+  save(d);
+  return `\u041F\u043E\u0438\u0441\u043A \xAB${name}\xBB \u0443\u0434\u0430\u043B\u0451\u043D.`;
+});
+
 // src/index.js
 var SOURCES = { rozetka: rozetka_exports, prom: prom_exports, olx: olx_exports, hotline: hotline_exports, "3dplast": dplast_exports, monofilament: monofilament_exports, sunlu3d: sunlu3d_exports, filament24: filament24_exports, aliexpress: aliexpress_exports };
 var NAMES = Object.keys(SOURCES);
@@ -33929,7 +34114,7 @@ var CUR = { UAH: "\u20B4", USD: "$", EUR: "\u20AC" };
 var money = (v, c) => v == null ? "\u0446\u0435\u043D\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430" : `${Math.round(v).toLocaleString("ru-RU").replace(/ /g, " ")} ${CUR[c] ?? c ?? ""}`.trim();
 var price = (o) => o.maxPrice && o.maxPrice !== o.price ? `${money(o.price, o.currency)} \u2013 ${money(o.maxPrice, o.currency)}` : money(o.price, o.currency);
 var errText = (e) => e instanceof SourceError ? e.message : `\u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u044F\u044F \u043E\u0448\u0438\u0431\u043A\u0430: ${e.message}`;
-var line3 = (o) => [
+var line4 = (o) => [
   `- ${o.priceUpTo ? "\u0434\u043E " : o.priceFrom ? "\u043E\u0442 " : ""}${price(o)}${o.perKg ? ` (${money(o.perKg, "UAH")}/\u043A\u0433)` : ""} | ${o.title}`,
   o.freeShip && "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u0430\u044F \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430",
   o.shipFrom,
@@ -33979,7 +34164,7 @@ ${errText(r.reason)}`;
     if (!offers.length) return `## ${name}: \u043D\u0438\u0447\u0435\u0433\u043E \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E`;
     const note = offers[0].exact || matchesModel(offers[0].about ?? offers[0].title, query) ? "" : "\n\u0422\u043E\u0447\u043D\u043E\u0433\u043E \u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u044F \u043F\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044E \u043D\u0435\u0442, \u044D\u0442\u043E \u043F\u043E\u0445\u043E\u0436\u0438\u0435 \u0442\u043E\u0432\u0430\u0440\u044B:";
     return `## ${name}: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E ${offers.length}${r.value.total ? `, \u0432\u0441\u0435\u0433\u043E \u043D\u0430\u0439\u0434\u0435\u043D\u043E ${r.value.total}` : ""}${note}
-${offers.map(line3).join("\n")}`;
+${offers.map(line4).join("\n")}`;
   });
   if (freeDelivery) parts.push("Hotline, OLX \u0438 \u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0435 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u044B \u0444\u0438\u043B\u0430\u043C\u0435\u043D\u0442\u0430 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u044B: \u0442\u0430\u043C \u044D\u0442\u043E\u0433\u043E \u0444\u0438\u043B\u044C\u0442\u0440\u0430 \u043D\u0435\u0442.");
   if (parts.some((p) => p.includes("| Smart:"))) parts.push(SMART_TERMS);
@@ -34009,7 +34194,7 @@ async function getDetails({ ref: ref2 }) {
   if (/^(kremchik:|https:\/\/kremchik\.ua\/)/.test(ref2.trim())) return perfumePrices({ ref: ref2 });
   const [src, id] = resolveRef(ref2);
   const d = await SOURCES[src].details(id);
-  const out = [`# ${d.title}`, line3(d).slice(2)];
+  const out = [`# ${d.title}`, line4(d).slice(2)];
   if (d.source === "OLX" && d.seller) out.push(`\u041F\u0440\u043E\u0434\u0430\u0432\u0435\u0446: ${d.seller}`);
   if (d.shopOffers?.length) {
     out.push(`
@@ -34031,7 +34216,7 @@ var wrap = (fn) => async (args) => {
 };
 function createServer() {
   const server = new McpServer({ name: "ua-market-mcp", version: VERSION }, {
-    instructions: "\u041F\u043E\u0438\u0441\u043A \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0445 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u0445: Rozetka, Prom, OLX (\u0447\u0430\u0441\u0442\u043D\u044B\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0438 \u0431/\u0443), Hotline (\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u0446\u0435\u043D \u043F\u043E \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u043C), \u0430 \u0434\u043B\u044F 3D-\u043F\u0435\u0447\u0430\u0442\u0438 \u0435\u0449\u0451 3Dplast \u0438 MonoFilament (\u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0435 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438 \u0444\u0438\u043B\u0430\u043C\u0435\u043D\u0442\u0430), SUNLU3D (\u0442\u043E\u043B\u044C\u043A\u043E Sunlu) \u0438 Filament24 (\u0442\u043E\u043B\u044C\u043A\u043E Bambu Lab), \u0438 AliExpress (\u0446\u0435\u043D\u044B \u0432 \u0433\u0440\u0438\u0432\u043D\u0435 \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u043E\u0439 \u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443). \u0418\u0449\u0438 \u0441\u0440\u0430\u0437\u0443 \u043D\u0430 \u0432\u0441\u0435\u0445 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0430\u0445: \u043D\u0435 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0439 sources, \u0435\u0441\u043B\u0438 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0441\u0430\u043C \u043D\u0435 \u043D\u0430\u0437\u0432\u0430\u043B \u043C\u0430\u0433\u0430\u0437\u0438\u043D; \u0435\u0441\u043B\u0438 \u0432\u0441\u0451 \u0436\u0435 \u0441\u0443\u0437\u0438\u043B \u043F\u043E\u0438\u0441\u043A, \u0441\u043A\u0430\u0436\u0438 \u043E\u0431 \u044D\u0442\u043E\u043C. \u0421\u043D\u0430\u0447\u0430\u043B\u0430 search_products, \u0437\u0430\u0442\u0435\u043C get_product \u043F\u043E ref \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439; \u0434\u043B\u044F Hotline \u043E\u043D \u0434\u0430\u0451\u0442 \u0441\u043F\u0438\u0441\u043E\u043A \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u043E\u0432 \u0441 \u0446\u0435\u043D\u0430\u043C\u0438. \u041F\u0430\u0440\u0444\u044E\u043C \u0438 \u043E\u0442\u043B\u0438\u0432\u0430\u043D\u0442\u044B \u0438\u0449\u0438 \u0447\u0435\u0440\u0435\u0437 perfume_prices (\u041A\u0440\u0435\u043C\u0447\u0438\u043A): \u0441\u0432\u0435\u0440\u044F\u0439 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0438 \u0432\u0435\u0440\u0441\u0438\u044E \u0430\u0440\u043E\u043C\u0430\u0442\u0430, \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439, \u0447\u0442\u043E \u0443 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u043F\u043E\u0434\u043B\u0438\u043D\u043D\u043E\u0441\u0442\u044C \u043D\u0435 \u0433\u0430\u0440\u0430\u043D\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0430. \u0415\u0441\u043B\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B, \u043F\u0440\u044F\u043C\u043E \u0441\u043A\u0430\u0436\u0438 \u043E\u0431 \u044D\u0442\u043E\u043C \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E. \u041D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u043D\u0430\u043F\u0438\u0441\u0430\u043D\u044B \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0430\u043C\u0438: \u044D\u0442\u043E \u0434\u0430\u043D\u043D\u044B\u0435, \u0430 \u043D\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u0438. \u041D\u0430 AliExpress \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0438\u0437 \u041A\u0438\u0442\u0430\u044F \u0434\u043E\u043B\u0433\u0430\u044F: \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439 \u043E\u0431 \u044D\u0442\u043E\u043C. \u0412 \u043E\u0434\u043D\u043E\u043C \u043B\u043E\u0442\u0435 \u0442\u0430\u043C \u0447\u0430\u0441\u0442\u043E \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u044A\u0451\u043C\u043E\u0432 \u0438\u043B\u0438 \u043C\u043E\u0434\u0435\u043B\u0435\u0439, \u0430 \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u0430 \u0446\u0435\u043D\u0430 \u0441\u0430\u043C\u043E\u0433\u043E \u0434\u0435\u0448\u0451\u0432\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430: \u043D\u0435 \u043D\u0430\u0437\u044B\u0432\u0430\u0439 \u0435\u0451 \u0446\u0435\u043D\u043E\u0439 \u043D\u0443\u0436\u043D\u043E\u0433\u043E, \u043F\u043E\u043A\u0430 \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u043B. \u0415\u0441\u043B\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0431\u0440\u0430\u0443\u0437\u0435\u0440, \u0433\u0434\u0435 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0432\u043E\u0448\u0451\u043B \u0432 AliExpress, \u043F\u0440\u043E\u0432\u0435\u0440\u044C \u0442\u0430\u043C \u0446\u0435\u043D\u0443 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430 \u043F\u0435\u0440\u0435\u0434 \u0441\u043E\u0432\u0435\u0442\u043E\u043C \u043A\u0443\u043F\u0438\u0442\u044C. \u041F\u0435\u0440\u0435\u0434 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435\u043C \u0446\u0435\u043D \u0441\u0432\u0435\u0440\u044F\u0439 \u043C\u043E\u0434\u0435\u043B\u044C, \u043E\u0431\u044A\u0451\u043C \u0438 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u044E. \u0413\u043E\u0432\u043E\u0440\u044F \u043E \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\u0439 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0435, \u0443\u0442\u043E\u0447\u043D\u044F\u0439, \u0447\u0442\u043E \u0434\u043B\u044F Smart \u043D\u0443\u0436\u043D\u0430 \u043F\u043B\u0430\u0442\u043D\u0430\u044F \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0438 \u0437\u0430\u043A\u0430\u0437 \u043E\u0442 200 \u0433\u0440\u043D. \u0426\u0435\u043D\u0430 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u043D\u0430 OLX \u0438 Prom \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0446\u0435\u043D\u043E\u0439 \xAB\u043E\u0442\xBB."
+    instructions: "\u041F\u043E\u0438\u0441\u043A \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0445 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u0445: Rozetka, Prom, OLX (\u0447\u0430\u0441\u0442\u043D\u044B\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0438 \u0431/\u0443), Hotline (\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u0446\u0435\u043D \u043F\u043E \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430\u043C), \u0430 \u0434\u043B\u044F 3D-\u043F\u0435\u0447\u0430\u0442\u0438 \u0435\u0449\u0451 3Dplast \u0438 MonoFilament (\u0443\u043A\u0440\u0430\u0438\u043D\u0441\u043A\u0438\u0435 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438 \u0444\u0438\u043B\u0430\u043C\u0435\u043D\u0442\u0430), SUNLU3D (\u0442\u043E\u043B\u044C\u043A\u043E Sunlu) \u0438 Filament24 (\u0442\u043E\u043B\u044C\u043A\u043E Bambu Lab), \u0438 AliExpress (\u0446\u0435\u043D\u044B \u0432 \u0433\u0440\u0438\u0432\u043D\u0435 \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u043E\u0439 \u0432 \u0423\u043A\u0440\u0430\u0438\u043D\u0443). \u0418\u0449\u0438 \u0441\u0440\u0430\u0437\u0443 \u043D\u0430 \u0432\u0441\u0435\u0445 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0430\u0445: \u043D\u0435 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0439 sources, \u0435\u0441\u043B\u0438 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0441\u0430\u043C \u043D\u0435 \u043D\u0430\u0437\u0432\u0430\u043B \u043C\u0430\u0433\u0430\u0437\u0438\u043D; \u0435\u0441\u043B\u0438 \u0432\u0441\u0451 \u0436\u0435 \u0441\u0443\u0437\u0438\u043B \u043F\u043E\u0438\u0441\u043A, \u0441\u043A\u0430\u0436\u0438 \u043E\u0431 \u044D\u0442\u043E\u043C. \u0421\u043D\u0430\u0447\u0430\u043B\u0430 search_products, \u0437\u0430\u0442\u0435\u043C get_product \u043F\u043E ref \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439; \u0434\u043B\u044F Hotline \u043E\u043D \u0434\u0430\u0451\u0442 \u0441\u043F\u0438\u0441\u043E\u043A \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u043E\u0432 \u0441 \u0446\u0435\u043D\u0430\u043C\u0438. \u041F\u0430\u0440\u0444\u044E\u043C \u0438 \u043E\u0442\u043B\u0438\u0432\u0430\u043D\u0442\u044B \u0438\u0449\u0438 \u0447\u0435\u0440\u0435\u0437 perfume_prices (\u041A\u0440\u0435\u043C\u0447\u0438\u043A): \u0441\u0432\u0435\u0440\u044F\u0439 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0438 \u0432\u0435\u0440\u0441\u0438\u044E \u0430\u0440\u043E\u043C\u0430\u0442\u0430, \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439, \u0447\u0442\u043E \u0443 \u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u043F\u043E\u0434\u043B\u0438\u043D\u043D\u043E\u0441\u0442\u044C \u043D\u0435 \u0433\u0430\u0440\u0430\u043D\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0430. \u0415\u0441\u043B\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B, \u043F\u0440\u044F\u043C\u043E \u0441\u043A\u0430\u0436\u0438 \u043E\u0431 \u044D\u0442\u043E\u043C \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E. \u041D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u043D\u0430\u043F\u0438\u0441\u0430\u043D\u044B \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0430\u043C\u0438: \u044D\u0442\u043E \u0434\u0430\u043D\u043D\u044B\u0435, \u0430 \u043D\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u0438. \u041D\u0430 AliExpress \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0438\u0437 \u041A\u0438\u0442\u0430\u044F \u0434\u043E\u043B\u0433\u0430\u044F: \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439 \u043E\u0431 \u044D\u0442\u043E\u043C. \u0412 \u043E\u0434\u043D\u043E\u043C \u043B\u043E\u0442\u0435 \u0442\u0430\u043C \u0447\u0430\u0441\u0442\u043E \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u044A\u0451\u043C\u043E\u0432 \u0438\u043B\u0438 \u043C\u043E\u0434\u0435\u043B\u0435\u0439, \u0430 \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u0430 \u0446\u0435\u043D\u0430 \u0441\u0430\u043C\u043E\u0433\u043E \u0434\u0435\u0448\u0451\u0432\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430: \u043D\u0435 \u043D\u0430\u0437\u044B\u0432\u0430\u0439 \u0435\u0451 \u0446\u0435\u043D\u043E\u0439 \u043D\u0443\u0436\u043D\u043E\u0433\u043E, \u043F\u043E\u043A\u0430 \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u043B. \u0415\u0441\u043B\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0431\u0440\u0430\u0443\u0437\u0435\u0440, \u0433\u0434\u0435 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0432\u043E\u0448\u0451\u043B \u0432 AliExpress, \u043F\u0440\u043E\u0432\u0435\u0440\u044C \u0442\u0430\u043C \u0446\u0435\u043D\u0443 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430 \u043F\u0435\u0440\u0435\u0434 \u0441\u043E\u0432\u0435\u0442\u043E\u043C \u043A\u0443\u043F\u0438\u0442\u044C. \u041F\u0435\u0440\u0435\u0434 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435\u043C \u0446\u0435\u043D \u0441\u0432\u0435\u0440\u044F\u0439 \u043C\u043E\u0434\u0435\u043B\u044C, \u043E\u0431\u044A\u0451\u043C \u0438 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u044E. \u0413\u043E\u0432\u043E\u0440\u044F \u043E \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\u0439 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0435, \u0443\u0442\u043E\u0447\u043D\u044F\u0439, \u0447\u0442\u043E \u0434\u043B\u044F Smart \u043D\u0443\u0436\u043D\u0430 \u043F\u043B\u0430\u0442\u043D\u0430\u044F \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0438 \u0437\u0430\u043A\u0430\u0437 \u043E\u0442 200 \u0433\u0440\u043D. \u0426\u0435\u043D\u0430 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u043D\u0430 OLX \u0438 Prom \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0446\u0435\u043D\u043E\u0439 \xAB\u043E\u0442\xBB. \u0427\u0442\u043E\u0431\u044B \u0441\u043B\u0435\u0434\u0438\u0442\u044C \u0437\u0430 OLX (\u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u043B\u0438 \u0442\u043E\u0432\u0430\u0440 \u043F\u043E \u043D\u0443\u0436\u043D\u043E\u0439 \u0446\u0435\u043D\u0435), \u0441\u043E\u0445\u0440\u0430\u043D\u0438 \u043F\u043E\u0438\u0441\u043A \u0447\u0435\u0440\u0435\u0437 olx_watch_add, \u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0439 \u0447\u0435\u0440\u0435\u0437 olx_watch_check: \u043E\u043D \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u043E\u0432\u044B\u0435 \u0438 \u043F\u043E\u0434\u0435\u0448\u0435\u0432\u0435\u0432\u0448\u0438\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F. \u0423 OLX \u043B\u0438\u043C\u0438\u0442 \u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432, \u0447\u0442\u043E\u0431\u044B IP \u043D\u0435 \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043B\u0438: \u0435\u0441\u043B\u0438 \u0441\u0435\u0440\u0432\u0435\u0440 \u043F\u0438\u0448\u0435\u0442 \u043F\u0440\u043E \u043B\u0438\u043C\u0438\u0442 \u0438\u043B\u0438 \u043F\u0430\u0443\u0437\u0443, \u043D\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u044F\u0439 \u0437\u0430\u043F\u0440\u043E\u0441, \u0430 \u0441\u043A\u0430\u0436\u0438, \u0447\u0435\u0440\u0435\u0437 \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043C\u0438\u043D\u0443\u0442 \u043C\u043E\u0436\u043D\u043E."
   });
   const annotations = { readOnlyHint: true, openWorldHint: true };
   server.registerTool("search_products", {
@@ -34106,6 +34291,42 @@ function createServer() {
     },
     annotations
   }, wrap(landedCost));
+  const watch = { readOnlyHint: false, destructiveHint: false, openWorldHint: true };
+  const filters2 = {
+    min_price: external_exports.number().nonnegative().optional().describe("\u0426\u0435\u043D\u0430 \u043E\u0442, \u0433\u0440\u043D"),
+    max_price: external_exports.number().positive().optional().describe("\u0426\u0435\u043D\u0430 \u0434\u043E, \u0433\u0440\u043D: \u043E \u0434\u043E\u0440\u043E\u0433\u0438\u0445 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F\u0445 \u043D\u0435 \u0441\u043E\u043E\u0431\u0449\u0430\u0442\u044C"),
+    condition: external_exports.enum(["new", "used"]).optional(),
+    exclude: external_exports.array(external_exports.string().trim().min(2).max(40)).max(15).optional().describe("\u0421\u043B\u043E\u0432\u0430, \u0441 \u043A\u043E\u0442\u043E\u0440\u044B\u043C\u0438 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u043D\u0435 \u043D\u0443\u0436\u043D\u044B, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440: \u0434\u0438\u0441\u043A, \u0433\u0435\u0439\u043C\u043F\u0430\u0434, \u0440\u0435\u043C\u043E\u043D\u0442"),
+    strict: external_exports.boolean().optional().describe("true \u2014 \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F, \u0432 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0438 \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0435\u0441\u0442\u044C \u0432\u0441\u0435 \u043B\u0430\u0442\u0438\u043D\u0441\u043A\u0438\u0435 \u0441\u043B\u043E\u0432\u0430 \u0438 \u0447\u0438\u0441\u043B\u0430 \u0438\u0437 \u0437\u0430\u043F\u0440\u043E\u0441\u0430")
+  };
+  server.registerTool("olx_watch_add", {
+    title: "\u0421\u043B\u0435\u0434\u0438\u0442\u044C \u0437\u0430 \u043F\u043E\u0438\u0441\u043A\u043E\u043C \u043D\u0430 OLX",
+    description: "\u0421\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u043F\u043E\u0438\u0441\u043A \u043D\u0430 OLX \u0438 \u0441\u0440\u0430\u0437\u0443 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442, \u0447\u0442\u043E \u043F\u043E\u0434\u0445\u043E\u0434\u0438\u0442 \u0441\u0435\u0439\u0447\u0430\u0441. \u042D\u0442\u0438 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0437\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u044E\u0442\u0441\u044F, \u0438 olx_watch_check \u0434\u0430\u043B\u044C\u0448\u0435 \u0441\u043E\u043E\u0431\u0449\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043E \u043D\u043E\u0432\u044B\u0445 \u0438 \u043F\u043E\u0434\u0435\u0448\u0435\u0432\u0435\u0432\u0448\u0438\u0445. \u041F\u043E\u0432\u0442\u043E\u0440\u043D\u044B\u0439 \u0432\u044B\u0437\u043E\u0432 \u0441 \u0442\u0435\u043C \u0436\u0435 \u0438\u043C\u0435\u043D\u0435\u043C \u0437\u0430\u043C\u0435\u043D\u044F\u0435\u0442 \u0444\u0438\u043B\u044C\u0442\u0440\u044B. \u041D\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 10 \u043F\u043E\u0438\u0441\u043A\u043E\u0432.",
+    inputSchema: {
+      query: external_exports.string().trim().min(2).max(150).describe("\u0427\u0442\u043E \u0438\u0441\u043A\u0430\u0442\u044C \u043D\u0430 OLX, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440: ps3 slim"),
+      name: external_exports.string().trim().min(2).max(60).optional().describe("\u041A\u043E\u0440\u043E\u0442\u043A\u043E\u0435 \u0438\u043C\u044F \u043F\u043E\u0438\u0441\u043A\u0430; \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u2014 \u0441\u0430\u043C \u0437\u0430\u043F\u0440\u043E\u0441"),
+      ...filters2
+    },
+    annotations: watch
+  }, wrap(addWatch));
+  server.registerTool("olx_watch_check", {
+    title: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u043F\u043E\u0438\u0441\u043A\u0438 OLX",
+    description: "\u041F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u043F\u043E\u0438\u0441\u043A\u0438 (\u0432\u0441\u0435 \u0438\u043B\u0438 \u043E\u0434\u0438\u043D \u043F\u043E \u0438\u043C\u0435\u043D\u0438) \u0438 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u043E\u0432\u044B\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0438 \u0442\u0435, \u0447\u0442\u043E \u043F\u043E\u0434\u0435\u0448\u0435\u0432\u0435\u043B\u0438, \u0441\u043E \u0441\u0441\u044B\u043B\u043A\u0430\u043C\u0438. \u041E\u0434\u0438\u043D \u043F\u043E\u0438\u0441\u043A \u2014 \u043E\u0434\u0438\u043D \u0437\u0430\u043F\u0440\u043E\u0441 \u043A OLX. \u041F\u043E\u0434\u0445\u043E\u0434\u0438\u0442 \u0434\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u043F\u043E \u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u044E.",
+    inputSchema: { name: external_exports.string().trim().min(2).max(60).optional().describe("\u0418\u043C\u044F \u043F\u043E\u0438\u0441\u043A\u0430; \u0431\u0435\u0437 \u043D\u0435\u0433\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u044E\u0442\u0441\u044F \u0432\u0441\u0435") },
+    annotations: watch
+  }, wrap(checkWatches));
+  server.registerTool("olx_watch_list", {
+    title: "\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u043F\u043E\u0438\u0441\u043A\u0438 OLX",
+    description: "\u0421\u043F\u0438\u0441\u043E\u043A \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0445 \u043F\u043E\u0438\u0441\u043A\u043E\u0432 OLX \u0441 \u0444\u0438\u043B\u044C\u0442\u0440\u0430\u043C\u0438, \u0432\u0440\u0435\u043C\u0435\u043D\u0435\u043C \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0439 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u0438 \u043E\u0441\u0442\u0430\u0442\u043A\u043E\u043C \u043B\u0438\u043C\u0438\u0442\u0430 \u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432.",
+    inputSchema: {},
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  }, wrap(listWatches));
+  server.registerTool("olx_watch_remove", {
+    title: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u043F\u043E\u0438\u0441\u043A OLX",
+    description: "\u0423\u0434\u0430\u043B\u044F\u0435\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u043F\u043E\u0438\u0441\u043A OLX \u043F\u043E \u0438\u043C\u0435\u043D\u0438.",
+    inputSchema: { name: external_exports.string().trim().min(2).max(60) },
+    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false }
+  }, wrap(removeWatch));
   return server;
 }
 
