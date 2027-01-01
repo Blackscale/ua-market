@@ -13393,7 +13393,7 @@ var StdioServerTransport = class {
 // package.json
 var package_default = {
   name: "ua-market-mcp",
-  version: "0.11.0",
+  version: "0.12.0",
   description: "MCP: \u043F\u043E\u0448\u0443\u043A \u0456 \u043F\u043E\u0440\u0456\u0432\u043D\u044F\u043D\u043D\u044F \u0446\u0456\u043D \u043D\u0430 Rozetka, Prom, OLX \u0442\u0430 Hotline",
   type: "module",
   license: "MIT",

@@ -1,5 +1,5 @@
 name: UA Market
-version: "0.11.0"
+version: "0.12.0"
 slug: ua_market
 description: Поиск и сравнение цен в магазинах для Claude
 arch:
@@ -8,6 +8,8 @@ arch:
 startup: application
 boot: auto
 init: true
+discovery:
+  - mcp
 ports:
   8099/tcp: 8099
 ports_description:

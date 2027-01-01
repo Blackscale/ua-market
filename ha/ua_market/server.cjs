@@ -26950,7 +26950,7 @@ var require_view = __commonJS({
     var debug = require_src()("express:view");
     var path = require("node:path");
     var fs = require("node:fs");
-    var dirname2 = path.dirname;
+    var dirname3 = path.dirname;
     var basename = path.basename;
     var extname = path.extname;
     var join2 = path.join;
@@ -26989,7 +26989,7 @@ var require_view = __commonJS({
       for (var i2 = 0; i2 < roots.length && !path2; i2++) {
         var root = roots[i2];
         var loc = resolve(root, name);
-        var dir = dirname2(loc);
+        var dir = dirname3(loc);
         var file = basename(loc);
         path2 = this.resolve(dir, file);
       }
@@ -30738,10 +30738,10 @@ var require_request = __commonJS({
       return addrs;
     });
     defineGetter(req, "subdomains", function subdomains() {
-      var hostname2 = this.hostname;
-      if (!hostname2) return [];
+      var hostname3 = this.hostname;
+      if (!hostname3) return [];
       var offset2 = this.app.get("subdomain offset");
-      var subdomains2 = !isIP2(hostname2) ? hostname2.split(".").reverse() : [hostname2];
+      var subdomains2 = !isIP2(hostname3) ? hostname3.split(".").reverse() : [hostname3];
       return subdomains2.slice(offset2);
     });
     defineGetter(req, "path", function path() {
@@ -30757,7 +30757,7 @@ var require_request = __commonJS({
       }
       return val || void 0;
     });
-    defineGetter(req, "hostname", function hostname2() {
+    defineGetter(req, "hostname", function hostname3() {
       var host = this.host;
       if (!host) return;
       var offset2 = host[0] === "[" ? host.indexOf("]") + 1 : 0;
@@ -35165,12 +35165,12 @@ var require_ip_address = __commonJS({
 });
 
 // src/serve.js
-var import_node_fs4 = require("node:fs");
+var import_node_fs5 = require("node:fs");
 
 // package.json
 var package_default = {
   name: "ua-market-mcp",
-  version: "0.11.0",
+  version: "0.12.0",
   description: "MCP: \u043F\u043E\u0448\u0443\u043A \u0456 \u043F\u043E\u0440\u0456\u0432\u043D\u044F\u043D\u043D\u044F \u0446\u0456\u043D \u043D\u0430 Rozetka, Prom, OLX \u0442\u0430 Hotline",
   type: "module",
   license: "MIT",
@@ -66596,16 +66596,95 @@ function dropRoot(DATA2, extra = []) {
 }
 
 // src/serve.js
+var import_node_os2 = require("node:os");
+var import_node_path2 = require("node:path");
+
+// src/local.js
+var import_node_crypto4 = require("node:crypto");
+var import_node_fs4 = require("node:fs");
+var import_express8 = __toESM(require_express2(), 1);
+var sha2 = (s) => (0, import_node_crypto4.createHash)("sha256").update(s).digest();
+function localKey(file) {
+  try {
+    const k2 = (0, import_node_fs4.readFileSync)(file, "utf8").trim();
+    if (/^[\w-]{43}$/.test(k2)) return k2;
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  const k = (0, import_node_crypto4.randomBytes)(32).toString("base64url");
+  (0, import_node_fs4.writeFileSync)(`${file}.tmp`, k, { mode: 384 });
+  (0, import_node_fs4.renameSync)(`${file}.tmp`, file);
+  return k;
+}
+function createLocalApp({ key: key2, createServer: createServer3 }) {
+  const want = sha2(`Bearer ${key2}`);
+  const app = (0, import_express8.default)();
+  app.disable("x-powered-by");
+  app.use((req, res, next) => (0, import_node_crypto4.timingSafeEqual)(sha2(req.get("authorization") ?? ""), want) ? next() : res.status(401).json({ error: "unauthorized" }));
+  app.post("/mcp", import_express8.default.json({ limit: "64kb" }), async (req, res) => {
+    const server = createServer3();
+    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: void 0, enableJsonResponse: true });
+    res.on("close", () => {
+      transport.close();
+      server.close();
+    });
+    await server.connect(transport);
+    await transport.handleRequest(req, res, req.body);
+  });
+  app.use((_req, res) => res.status(405).set("Allow", "POST").json({ error: "method_not_allowed" }));
+  app.use((err, _req, res, _next) => {
+    if (!err.status || err.status >= 500) console.error("\u041E\u0448\u0438\u0431\u043A\u0430:", err.message);
+    if (res.headersSent) return res.end();
+    res.status(err.status ?? 500).json({ error: err.status && err.status < 500 ? "bad_request" : "server_error" });
+  });
+  return app;
+}
+async function announce({ token: token3, url: url2, key: key2, base = "http://supervisor" }) {
+  const r = await fetch(`${base}/discovery`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token3}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ service: "mcp", config: { url: url2, token: key2 } }),
+    signal: AbortSignal.timeout(15e3)
+  });
+  if (!r.ok) throw new Error(`Supervisor \u043E\u0442\u0432\u0435\u0442\u0438\u043B ${r.status}`);
+}
+
+// src/serve.js
 var DATA = process.env.DATA_DIR ?? "/data";
 var PORT = Number(process.env.PORT ?? 8099);
+var LOCAL_PORT = 8100;
+function offerToHomeAssistant(dir) {
+  const token3 = process.env.SUPERVISOR_TOKEN;
+  if (!token3) return;
+  const fail = (e) => console.error(`Home Assistant \u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0451\u043D: ${e.message}`);
+  try {
+    const key2 = localKey(`${dir}/local.key`);
+    const url2 = `http://${(0, import_node_os2.hostname)()}:${LOCAL_PORT}/mcp`;
+    createLocalApp({ key: key2, createServer }).listen(LOCAL_PORT, async (err) => {
+      if (err) return fail(err);
+      for (let i2 = 1; ; i2++) {
+        try {
+          await announce({ token: token3, url: url2, key: key2 });
+          return console.error("Home Assistant: UA Market \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D \u0432 \xAB\u041E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043E\xBB");
+        } catch (e) {
+          if (i2 === 5) return fail(e);
+          await new Promise((r) => setTimeout(r, i2 * 1e4));
+        }
+      }
+    });
+  } catch (e) {
+    fail(e);
+  }
+}
 try {
-  const o = JSON.parse((0, import_node_fs4.readFileSync)(`${DATA}/options.json`, "utf8"));
+  const o = JSON.parse((0, import_node_fs5.readFileSync)(`${DATA}/options.json`, "utf8"));
   const { origin, password } = checkOptions(o);
   if (o.ebay_client_id) process.env.EBAY_CLIENT_ID = o.ebay_client_id;
   if (o.ebay_client_secret) process.env.EBAY_CLIENT_SECRET = o.ebay_client_secret;
   process.env.UA_MARKET_STATE = `${DATA}/state`;
   const file = dropRoot(DATA, [process.env.UA_MARKET_STATE]);
   createApp({ origin, password, file }).listen(PORT, () => console.error(`UA Market \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442. \u0410\u0434\u0440\u0435\u0441 \u0434\u043B\u044F Claude: ${origin}/mcp`));
+  offerToHomeAssistant((0, import_node_path2.dirname)(file));
 } catch (e) {
   console.error(`\u041D\u0435 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u043B\u0441\u044F: ${e.message}`);
   process.exit(1);
